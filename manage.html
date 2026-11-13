@@ -1376,7 +1376,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <div class="n">共 <b id="totalCount">0</b> 项</div><button class="btn" onclick="openExportModal()">导出
+        <div class="n">共 <b id="totalCount">0</b> 项</div><button class="btn" onclick="clearAllPasswords()">清空</button><button class="btn" onclick="openExportModal()">导出
         </button><button class="btn" onclick="openImportModal()">导入 </button>
       </div>
     </div>
@@ -1451,9 +1451,8 @@
     <div class="modal">
       <h2>导出密码</h2>
       <div class="sub">EXPORT — JSON</div>
-      <p style="color:var(--sub);margin-bottom:12px;font-size:.86rem">密码数据已下载，请妥善保存：</p>
-      <textarea class="export-textarea" id="exportData" readonly></textarea>
-      <div class="modal-actions"><button type="button" class="btn" onclick="copyExportData()">复制数据</button><button
+      <p style="color:var(--sub);margin-bottom:12px;font-size:.86rem">密码数据已下载，请妥善保存。</p>
+      <div class="modal-actions"><button
           type="button" class="btn btn-dark" onclick="closeExportModal()">完成</button></div>
     </div>
   </div>
@@ -1530,15 +1529,15 @@
     function savePassword(e) { e.preventDefault(); let i = parseInt(document.getElementById('editIndex').value); let n = new Date(); let ds = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); let d = { siteName: document.getElementById('siteName').value, url: document.getElementById('url').value, username: document.getElementById('username').value, password: document.getElementById('password').value, notes: document.getElementById('notes').value }; if (i === -1) { d.createdAt = ds; passwords.push(d); showToast('已添加') } else { d.createdAt = passwords[i].createdAt || ds; passwords[i] = d; showToast('已更新') } saveToStorage(); renderPasswords(); closeModal() }
     function editPassword(i) { openModal('edit', i) }
     function deletePassword(i) { if (confirm('确定删除这条记录吗？')) { passwords.splice(i, 1); saveToStorage(); renderPasswords(); showToast('已删除') } }
+    function clearAllPasswords() { if (confirm('确定要清空所有密码数据吗？此操作不可恢复！')) { passwords = []; saveToStorage(); renderPasswords(); showToast('已清空所有数据') } }
     function copyPassword(a, b) { let pwd = ''; if (a && a.getAttribute && a.hasAttribute('data-pwd')) { pwd = decodeURIComponent(a.getAttribute('data-pwd') || '') } else if (typeof a === 'string') { pwd = a } else { pwd = b || '' } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(pwd).then(() => { showToast('已复制') }).catch(() => { fallbackCopy(pwd) }) } else { fallbackCopy(pwd) } }
     function fallbackCopy(t) { try { let ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('已复制') } catch (e) { showToast('复制失败') } }
     function togglePasswordVisibility() { let i = document.getElementById('password'); i.type = i.type === 'password' ? 'text' : 'password' }
     function toggleGenerator() { document.getElementById('generatorBox').classList.toggle('open') }
     function generatePassword() { let len = parseInt(document.getElementById('passwordLength').value); let c = ''; if (document.getElementById('useNumbers').checked) c += '0123456789'; if (document.getElementById('useUppercase').checked) c += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; if (document.getElementById('useLowercase').checked) c += 'abcdefghijklmnopqrstuvwxyz'; if (document.getElementById('useSpecial').checked) c += '!@#$%^&*()_+-=[]{}|;:,.<>?'; if (!c) { showToast('至少选一种字符'); return } let s = ''; let a = new Uint32Array(len); crypto.getRandomValues(a); for (let k = 0; k < len; k++)s += c[a[k] % c.length]; document.getElementById('generatedPassword').textContent = s; document.getElementById('password').value = s }
     function updateLengthDisplay() { document.getElementById('lengthValue').textContent = document.getElementById('passwordLength').value }
-    function openExportModal() { if (!passwords.length) { showToast('没有可导出的数据'); return } document.getElementById('exportData').value = ''; document.getElementById('exportModal').classList.add('active'); let b = new Blob([JSON.stringify(passwords, null, 2)], { type: 'application/json' }); let u = URL.createObjectURL(b); let x = document.createElement('a'); x.href = u; x.download = 'passwords.json'; document.body.appendChild(x); x.click(); setTimeout(() => { document.body.removeChild(x); URL.revokeObjectURL(u) }, 100) }
+    function openExportModal() { if (!passwords.length) { showToast('没有可导出的数据'); return } document.getElementById('exportModal').classList.add('active'); let b = new Blob([JSON.stringify(passwords, null, 2)], { type: 'application/json' }); let u = URL.createObjectURL(b); let x = document.createElement('a'); x.href = u; x.download = 'passwords.json'; document.body.appendChild(x); x.click(); setTimeout(() => { document.body.removeChild(x); URL.revokeObjectURL(u) }, 100) }
     function closeExportModal() { document.getElementById('exportModal').classList.remove('active') }
-    function copyExportData() { showToast('请使用下载的json文件') }
     function openImportModal() { document.getElementById('importData').value = ''; document.getElementById('importModal').classList.add('active'); if (!document.getElementById('importFileInput')) { let w = document.createElement('div'); w.className = 'file-input-wrapper'; w.innerHTML = '<label class="file-input-label">选择 json 文件导入<input type="file" id="importFileInput" accept="application/json"></label>'; let m = document.getElementById('importModal').querySelector('.modal'); m.insertBefore(w, m.querySelector('.export-textarea')); document.getElementById('importFileInput').addEventListener('change', function (e) { let f = e.target.files[0]; if (!f) return; let r = new FileReader(); r.onload = function (ev) { document.getElementById('importData').value = ev.target.result }; r.readAsText(f) }) } }
     function closeImportModal() { document.getElementById('importModal').classList.remove('active') }
     function importPasswords() { let d = document.getElementById('importData').value.trim(); if (!d) { showToast('请粘贴数据或选择文件'); return } try { let im = JSON.parse(d); if (!Array.isArray(im)) throw 0; if (!im.every(p => p.siteName && p.username && p.password)) throw 0; if (confirm('确定导入 ' + im.length + ' 条吗？')) { passwords = passwords.concat(im); saveToStorage(); renderPasswords(); closeImportModal(); showToast('已导入 ' + im.length + ' 条') } } catch (e) { showToast('数据格式错误') } }
