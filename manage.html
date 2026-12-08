@@ -7,21 +7,81 @@
   <title>SK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <style>
+    :root {
+      --mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --line: #dedfdf;
+      --line2: #ececea;
+      --ink: #1b1d21;
+      --sub: #62666e;
+      --mut: #687080;
+      --zed: #1749d8;
+      --zed-d: #103bb8;
+      --danger: #b94545
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box
     }
 
-    .wrap::before {
-      left: 0
+    html,
+    body {
+      height: 100%;
+      overflow: hidden
     }
 
-    .wrap::after {
-      right: 0
+    body {
+      font-family: 'Outfit', 'Noto Sans SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: linear-gradient(180deg, #fbfbfa 0, var(--bg) 220px);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--zed);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      margin: 0 auto;
+      position: relative;
+      max-width: 900px;
+      padding: 0 40px 24px;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column
+    }
+
+    .top,
+    .bar,
+    .hint {
+      flex-shrink: 0
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line)
     }
 
     .brand {
@@ -30,243 +90,24 @@
       gap: 11px
     }
 
-    .n b {
-      color: var(--ink)
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #d3daf0;
+      border-radius: 7px;
+      background: #f2f5ff
     }
 
-    .btn-zed {
-      background: var(--zed);
-      color: #fff;
-      border-color: var(--zed);
-      box-shadow: 0 -2px 0 rgb(5, 55, 148) inset
-    }
-
-    .btn-zed:hover {
-      background: var(--zed-d)
-    }
-
-    .password-item:last-child {
-      border-bottom: 0
-    }
-
-    .password-item:hover::before {
-      opacity: 1
-    }
-
-    .favicon svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0
-    }
-
-    .fav-link {
-      background: #EAF0FE;
-      color: #2456D8;
-      border-color: #CBD5F4
-    }
-
-    .fav-nolink {
-      background: #F0F2F6;
-      color: #68707D;
-      border-color: #E4E7EC
-    }
-
-    .password-info {
-      flex: 1;
-      min-width: 0
-    }
-
-    .password-title a {
-      color: inherit;
-      text-decoration: none
-    }
-
-    .password-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0
-    }
-
-    .icon-btn svg {
-      width: 15px;
-      height: 15px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0
-    }
-
-    .empty p {
-      font-size: .84rem;
-      margin-bottom: 16px
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible
-    }
-
-    .modal-overlay.active .modal {
-      transform: none
-    }
-
-    .form-group {
-      margin-bottom: 14px
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: .92rem;
-      background: #fff;
-      color: var(--ink);
-      transition: .15s
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: 0;
-      border-color: var(--zed)
-    }
-
-    .form-group textarea {
-      min-height: 70px;
-      resize: vertical
-    }
-
-    .password-input-wrapper {
-      position: relative
-    }
-
-    .password-input-wrapper input {
-      padding-right: 42px
-    }
-
-    .toggle-password svg {
-      width: 19px;
-      height: 19px;
-      fill: currentColor
-    }
-
-    .length-slider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: .84rem;
-      color: var(--sub)
-    }
-
-    .length-slider input {
-      flex: 1;
-      accent-color: var(--zed)
-    }
-
-    .length-value {
-      font-weight: 700;
-      color: var(--ink)
-    }
-
-    .generator-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px
-    }
-
-    .checkbox-label span svg {
-      width: 11px;
-      height: 11px;
-      fill: #fff;
-      opacity: 0
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px
-    }
-
-    .modal-actions .btn {
-      flex: 1;
-      justify-content: center;
-      padding: 11px
-    }
-
-    .export-textarea {
-      width: 100%;
-      height: 150px;
-      padding: 11px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-family: var(--mono);
-      font-size: .78rem;
-      margin-bottom: 12px;
-      resize: vertical
-    }
-
-    .file-input-label svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor
-    }
-
-    .file-input-wrapper {
-      position: relative
-    }
-
-    .file-input-wrapper input {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer
-    }
-
-    .toast.show {
-      transform: translateX(-50%);
-      opacity: 1
-    }
-
-    .btn-green {
-      color: #fff;
-      background: #20242c;
-      border-color: #20242c
-    }
-
-    .btn-green:hover {
-      background: #343a46;
-      border-color: #343a46
-    }
-
-    .btn-zed .key,
-    .btn-green .key {
-      background: rgba(255, 255, 255, .12);
-      border-color: rgba(255, 255, 255, .35);
-      color: #fff
-    }
-
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 0;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      min-height: 68px;
-      padding: 12px 0;
-      border-bottom-color: var(--line)
+    .mark svg {
+      width: 17px;
+      height: 17px;
+      fill: var(--zed)
     }
 
     .brand h1 {
       font-weight: 600;
-      letter-spacing: 0;
       font-size: 1rem
     }
 
@@ -283,245 +124,6 @@
       gap: 8px
     }
 
-    .n,
-    .btn,
-    .key,
-    .search,
-    .password-list,
-    .modal,
-    .form-group input,
-    .form-group textarea,
-    .export-textarea,
-    .generated-password,
-    .checkbox-label,
-    .file-input-label,
-    .icon-btn {
-      border-radius: 5px
-    }
-
-    .btn:hover {
-      border-color: #b9c2d0;
-      background: #f8f9fb
-    }
-
-    .btn:active {
-      box-shadow: none;
-      transform: translateY(1px)
-    }
-
-    .btn-green,
-    .btn-dark {
-      background: #20242c;
-      border-color: #20242c;
-      color: #fff
-    }
-
-    .btn-green:hover,
-    .btn-dark:hover {
-      background: #343a46;
-      border-color: #343a46;
-      color: #fff
-    }
-
-    .hint {
-      margin: 0;
-      font-family: var(--mono);
-      display: flex;
-      justify-content: space-between;
-      padding: 14px 2px 9px;
-      color: #7f8793;
-      font-size: .72rem;
-      letter-spacing: .08em
-    }
-
-    .favicon,
-    .password-item img {
-      width: 36px;
-      height: 36px;
-      border-radius: 6px
-    }
-
-    .favicon {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      display: grid;
-      place-items: center;
-      font-weight: 600;
-      font-size: .95rem;
-      flex-shrink: 0;
-      border: 1px solid var(--line2);
-      background: #f0f2f6;
-      color: #303744;
-      border-color: #e4e7ec
-    }
-
-    .password-title {
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: .92rem
-    }
-
-    .password-meta {
-      font-family: var(--mono);
-      margin-top: 4px;
-      color: #969daa;
-      font-size: .67rem
-    }
-
-    .icon-btn:hover {
-      color: var(--ink);
-      background: #f8f9fb;
-      border-color: #b9c2d0
-    }
-
-    .copy-btn,
-    .copy-btn:hover {
-      background: #EAF0FE;
-      border-color: #CBD5F4;
-      color: #2456D8
-    }
-
-    .modal h2 {
-      margin-bottom: 4px;
-      font-weight: 600;
-      font-size: 1.12rem
-    }
-
-    :root {
-      --mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
-      --serif: 'Noto Serif SC', serif;
-      color-scheme: light;
-      --bg: #f7f7f5;
-      --card: #ffffff;
-      --line: #dedfdf;
-      --line2: #ececea;
-      --ink: #1b1d21;
-      --sub: #62666e;
-      --mut: #687080;
-      --zed: #1749d8;
-      --zed-d: #103bb8;
-      --green: #1749d8;
-      --danger: #b94545
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      width: min(100%, 900px);
-      max-width: calc(100% - 32px);
-      display: none
-    }
-
-    .wrap::before,
-    .wrap::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: rgba(40, 46, 58, .1);
-      display: none
-    }
-
-    .top,
-    .bar {
-      position: relative;
-      border-bottom: 1px solid var(--line)
-    }
-
-    .top::after,
-    .bar::after {
-      content: '';
-      position: absolute;
-      left: calc((900px - 100vw)/2 - 40px);
-      right: calc((900px - 100vw)/2 - 40px);
-      bottom: -1px;
-      height: 1px;
-      background: var(--line);
-      pointer-events: none;
-      z-index: 0;
-      display: none
-    }
-
-    .top::before,
-    .bar::before {
-      content: '';
-      position: absolute;
-      left: calc((900px - 100vw)/2 - 40px);
-      right: calc((900px - 100vw)/2 - 40px);
-      bottom: -4px;
-      height: 8px;
-      background: radial-gradient(circle, var(--bg) 0 2px, #aeb5c0 2px 3px, transparent 3.5px) calc(50% - 450px) center/8px 8px no-repeat,
-        radial-gradient(circle, var(--bg) 0 2px, #aeb5c0 2px 3px, transparent 3.5px) calc(50% + 450px) center/8px 8px no-repeat;
-      pointer-events: none;
-      z-index: 1;
-      display: none
-    }
-
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border: 1px solid #d3daf0;
-      border-radius: 7px;
-      box-shadow: none;
-      background: #f2f5ff;
-      border-color: #d3daf0
-    }
-
-    .mark svg {
-      width: 17px;
-      height: 17px;
-      fill: var(--zed)
-    }
-
-    .brand small,
-    .hint,
-    .password-meta {
-      color: var(--mut)
-    }
-
-    .n,
-    .btn,
-    .search,
-    .password-list,
-    .icon-btn,
-    .modal,
-    .form-group input,
-    .form-group textarea,
-    .export-textarea,
-    .generated-password,
-    .checkbox-label,
-    .file-input-label {
-      border-color: var(--line);
-      background: var(--card);
-      color: var(--ink)
-    }
-
-    .n {
-      font-size: .78rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-family: var(--mono);
-      padding: 7px 10px;
-      background: rgba(255, 255, 255, .78);
-      color: var(--sub)
-    }
-
-    .n b,
-    .password-title {
-      color: var(--ink)
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -536,9 +138,8 @@
       color: var(--ink);
       white-space: nowrap;
       padding: 8px 12px;
-      transition: background-color .16s, border-color .16s, color .16s, transform .16s;
       min-height: 40px;
-      box-shadow: none
+      transition: background-color .16s, border-color .16s, color .16s, transform .16s
     }
 
     .btn:hover,
@@ -548,9 +149,12 @@
       color: var(--ink)
     }
 
+    .btn:active {
+      transform: translateY(1px)
+    }
+
     .btn-zed,
     .btn-green {
-      box-shadow: none;
       background: var(--zed);
       border-color: var(--zed);
       color: #fff
@@ -575,14 +179,25 @@
       color: #fff
     }
 
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff
+    }
+
+    .btn-danger:hover {
+      background: #9f3838;
+      border-color: #9f3838;
+      color: #fff
+    }
+
     .key {
       font-family: var(--mono);
       font-size: .68rem;
-      border: 1px solid var(--line);
+      border: 1px solid #dfe2e7;
       border-radius: 4px;
       padding: 1px 5px;
       background: #f7f8fa;
-      border-color: #dfe2e7;
       color: var(--mut)
     }
 
@@ -596,10 +211,8 @@
       display: flex;
       gap: 10px;
       align-items: center;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 0;
       padding: 16px 0;
-      border-bottom-color: var(--line)
+      border-bottom: 1px solid var(--line)
     }
 
     .search {
@@ -611,9 +224,7 @@
       border-radius: 6px;
       padding: 0 11px;
       min-height: 42px;
-      background: rgba(255, 255, 255, .88);
-      border-color: var(--line);
-      box-shadow: none
+      background: rgba(255, 255, 255, .88)
     }
 
     .search:focus-within {
@@ -641,25 +252,93 @@
     }
 
     #searchInput::placeholder,
-    .form-group input::placeholder,
     .form-group textarea::placeholder,
     .export-textarea::placeholder {
       color: #697181
     }
 
-    .password-item {
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--line2);
-      border-radius: 0;
+    .hint {
+      font-family: var(--mono);
       display: flex;
       align-items: center;
-      transition: .12s;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 2px 9px;
+      color: var(--mut);
+      font-size: .72rem;
+      letter-spacing: .08em
+    }
+
+    .hint-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .sort-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .8)
+    }
+
+    .sort-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font-family: inherit;
+      font-size: .7rem;
+      padding: 3px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: .12s
+    }
+
+    .sort-btn:hover {
+      color: var(--ink)
+    }
+
+    .sort-btn.active {
+      background: var(--ink);
+      color: #fff
+    }
+
+    .password-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px rgba(16, 24, 40, .025);
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none
+    }
+
+    .password-list::-webkit-scrollbar {
+      display: none
+    }
+
+    .password-item {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
       position: relative;
       min-height: 70px;
-      padding: 14px 16px;
+      padding: 14px 18px;
       gap: 14px;
-      border-bottom-color: var(--line2)
+      border-bottom: 1px solid var(--line2);
+      transition: .12s
+    }
+
+    .password-item:last-child {
+      border-bottom: 0
     }
 
     .password-item:hover {
@@ -670,22 +349,42 @@
       content: '';
       position: absolute;
       left: 0;
-      opacity: 0;
       top: 0;
       bottom: 0;
-      width: 3px;
+      width: 2px;
+      opacity: 0;
       background: var(--zed)
     }
 
-    .password-item img {
+    .password-item:hover::before {
+      opacity: 1
+    }
+
+    .password-item.is-pinned::before {
+      opacity: 1;
+      background: #e09f24
+    }
+
+    .password-item.is-pinned:hover::before {
+      background: var(--zed)
+    }
+
+    .favicon {
       width: 32px;
       height: 32px;
       border-radius: 7px;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
-      border: 1px solid var(--line2);
-      object-fit: cover;
+      border: 1px solid #e4e7ec;
       background: #f0f2f6;
-      border-color: var(--line)
+      color: #303744
+    }
+
+    .favicon svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0
     }
 
     .favicon.fav-link {
@@ -700,6 +399,29 @@
       color: #68707D
     }
 
+    .password-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .password-title {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: .92rem;
+      color: var(--ink)
+    }
+
+    .password-title a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .password-title a:hover {
+      color: var(--zed)
+    }
+
     .password-username {
       font-size: .79rem;
       white-space: nowrap;
@@ -709,15 +431,39 @@
       color: var(--sub)
     }
 
-    .password-title a:hover {
-      color: var(--zed)
+    .password-username.copy-user {
+      display: inline-block;
+      max-width: 100%;
+      cursor: pointer;
+      transition: color .12s
+    }
+
+    .password-username.copy-user:hover {
+      color: var(--zed);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px
+    }
+
+    .password-meta {
+      font-family: var(--mono);
+      margin-top: 4px;
+      color: var(--mut);
+      font-size: .67rem
+    }
+
+    .password-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0
     }
 
     .icon-btn {
       min-width: 30px;
+      min-height: 38px;
       padding: 0 9px;
       border-radius: 6px;
-      border: 1px solid var(--line);
+      border: 1px solid #dfe2e7;
       background: #fff;
       display: inline-flex;
       align-items: center;
@@ -727,23 +473,46 @@
       font-family: inherit;
       font-size: .78rem;
       color: var(--sub);
-      transition: .12s;
-      height: 32px;
-      border-color: #dfe2e7;
-      min-height: 38px;
-      box-shadow: none
+      transition: .12s
     }
 
-    .copy-btn {
-      background: #EAF0FE !important;
-      border-color: #CBD5F4 !important;
-      color: #2456D8 !important
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0
     }
 
-    .copy-btn:hover {
-      background: #DCE6FD !important;
-      border-color: #B4C6F5 !important;
-      color: #1744BF !important
+    .icon-btn.copy-btn {
+      background: #EAF0FE;
+      border-color: #CBD5F4;
+      color: #2456D8
+    }
+
+    .icon-btn.copy-btn:hover {
+      background: #DCE6FD;
+      border-color: #B4C6F5;
+      color: #1744BF
+    }
+
+    .icon-btn.pin-btn.pinned {
+      background: #FEF7E6;
+      border-color: #F3D48C;
+      color: #C27803
+    }
+
+    .icon-btn.pin-btn.pinned svg {
+      fill: currentColor
+    }
+
+    .icon-btn.pin-btn.pinned:hover {
+      background: #FDF0CE;
+      border-color: #E7BF63;
+      color: #A16207
     }
 
     .icon-btn.danger:hover {
@@ -753,273 +522,11 @@
     }
 
     .empty {
-      text-align: center;
-      padding: 62px 20px;
-      color: var(--mut)
-    }
-
-    .empty h3 {
-      margin: 12px 0 4px;
-      font-size: .98rem;
-      font-weight: 600;
-      color: var(--ink)
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      opacity: 0;
-      visibility: hidden;
-      transition: .2s;
-      padding: 16px;
-      background: rgba(23, 28, 37, .5);
-      backdrop-filter: blur(4px)
-    }
-
-    .modal {
-      border: 1px solid var(--line);
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      overflow-y: auto;
-      transform: translateY(8px);
-      transition: .2s;
-      border-radius: 8px;
-      padding: 26px;
-      background: #fff;
-      border-color: var(--line);
-      box-shadow: 0 24px 80px rgba(16, 24, 40, .18)
-    }
-
-    .modal .sub {
-      font-family: var(--mono);
-      font-size: .72rem;
-      margin-bottom: 18px;
-      letter-spacing: 1.4px;
-      color: var(--mut)
-    }
-
-    .form-group label {
-      display: block;
-      font-size: .83rem;
-      margin-bottom: 6px;
-      color: var(--sub)
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .export-textarea {
-      border-color: var(--line);
-      border-radius: 5px;
-      background: #fbfbfc;
-      color: var(--ink)
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .export-textarea:focus {
-      outline: 0;
-      border-color: var(--zed);
-      box-shadow: 0 0 0 3px rgba(23, 73, 216, .1)
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: 0;
-      border: 0;
-      cursor: pointer;
-      padding: 5px;
-      color: var(--sub)
-    }
-
-    .generator h3 {
-      font-size: .9rem;
-      margin-bottom: 12px;
-      color: var(--ink)
-    }
-
-    .generated-password {
-      border: 1px solid var(--line);
-      padding: 12px;
-      font-family: var(--mono);
-      font-size: .95rem;
-      text-align: center;
-      word-break: break-all;
-      margin-bottom: 12px;
-      min-height: 48px;
-      border-radius: 5px;
-      background: #fff;
-      color: var(--ink);
-      overflow-wrap: anywhere
-    }
-
-    .length-slider,
-    .checkbox-label {
-      color: var(--sub)
-    }
-
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: .82rem;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      cursor: pointer;
-      border-radius: 5px;
-      background: #fff;
-      position: relative
-    }
-
-    .checkbox-label span {
-      width: 15px;
-      height: 15px;
-      border: 1px solid #B9C4BC;
-      border-radius: 4px;
-      display: grid;
-      place-items: center;
-      border-color: #aeb5bf
-    }
-
-    .checkbox-label input:checked+span {
-      background: var(--zed);
-      border-color: var(--zed)
-    }
-
-    .checkbox-label input:checked+span svg {
-      opacity: 1;
-      fill: #fff
-    }
-
-    .checkbox-label input {
-      display: block;
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0
-    }
-
-    .checkbox-label:focus-within {
-      outline: 2px solid var(--zed);
-      outline-offset: 2px
-    }
-
-    .file-input-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 28px 14px;
-      border: 1px dashed #CBD5CD;
-      font-size: .86rem;
-      margin-bottom: 12px;
-      cursor: pointer;
-      position: relative;
-      border-radius: 5px;
-      background: #f7f8fa;
-      border-color: #cbd1db;
-      color: var(--sub)
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      padding: 11px 20px;
-      font-size: .86rem;
-      opacity: 0;
-      transition: .25s;
-      z-index: 99;
-      border-radius: 5px;
-      background: #e7edf5;
-      color: #15191e
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--zed);
-      outline-offset: 3px
-    }
-
-    html,
-    body {
-      height: 100%;
-      overflow: hidden !important
-    }
-
-    body {
-      font-family: 'Outfit', 'Noto Sans SC', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      background-color: var(--bg);
-      background-image: radial-gradient(rgba(55, 65, 81, .055) .65px, transparent .65px);
-      background-size: 8px 8px;
-      background: linear-gradient(180deg, #fbfbfa 0, var(--bg) 220px);
-      color: var(--ink);
-      display: flex !important;
-      flex-direction: column !important;
-      min-height: 100vh;
-      align-items: center
-    }
-
-    .wrap {
-      margin: 0 auto;
-      position: relative;
-      max-width: 900px;
-      padding: 0 40px 76px;
-      flex: 1 !important;
-      min-height: 0 !important;
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      padding-bottom: 24px !important
-    }
-
-    .top,
-    .bar,
-    .hint {
-      flex-shrink: 0 !important
-    }
-
-    .password-list {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      border-color: var(--line);
-      border-radius: 6px;
-      background: var(--card);
-      box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px rgba(16, 24, 40, .025);
-      flex: 1 !important;
-      min-height: 0 !important;
-      overflow-y: auto !important;
-      overscroll-behavior: contain;
-      scrollbar-width: none;
-      -ms-overflow-style: none
-    }
-
-    .password-item {
-      padding-left: 18px;
-      padding-right: 18px
-    }
-
-    .password-item:hover::before {
-      width: 2px
-    }
-
-    .empty {
       margin: auto;
       width: 100%;
-      padding: 52px 20px
+      text-align: center;
+      padding: 52px 20px;
+      color: var(--mut)
     }
 
     .empty-mark {
@@ -1037,26 +544,142 @@
     .empty-mark svg {
       width: 21px;
       height: 21px;
-      fill: currentColor
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
     }
 
-    .password-list>.password-item,
-    .password-item {
-      flex-shrink: 0 !important
+    .empty h3 {
+      margin: 12px 0 4px;
+      font-size: .98rem;
+      font-weight: 600;
+      color: var(--ink)
     }
 
-    .password-list::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-      display: none
+    .empty p {
+      font-size: .84rem;
+      margin-bottom: 16px
     }
 
-    .password-list::-webkit-scrollbar-thumb {
-      background: transparent
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: .2s;
+      padding: 16px;
+      background: rgba(23, 28, 37, .5);
+      backdrop-filter: blur(4px)
     }
 
-    .password-list::-webkit-scrollbar-track {
-      background: transparent
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible
+    }
+
+    #confirmModal {
+      z-index: 60
+    }
+
+    .strength-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: -6px 0 14px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity .15s, max-height .15s, margin .15s
+    }
+
+    .strength-meter.visible {
+      opacity: 1;
+      max-height: 24px;
+      margin: -6px 0 14px
+    }
+
+    .strength-bars {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px
+    }
+
+    .strength-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line2);
+      transition: background-color .18s
+    }
+
+    .strength-meter.s-1 .strength-bar:nth-child(1) {
+      background: #d9534f
+    }
+
+    .strength-meter.s-2 .strength-bar:nth-child(-n+2) {
+      background: #d98a1c
+    }
+
+    .strength-meter.s-3 .strength-bar {
+      background: #1f8b4c
+    }
+
+    .strength-label {
+      font-family: var(--mono);
+      font-size: .7rem;
+      min-width: 18px;
+      text-align: right;
+      color: var(--mut)
+    }
+
+    .strength-meter.s-1 .strength-label {
+      color: #d9534f
+    }
+
+    .strength-meter.s-2 .strength-label {
+      color: #b7700e
+    }
+
+    .strength-meter.s-3 .strength-label {
+      color: #1f8b4c
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(8px);
+      transition: .2s;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 26px;
+      background: #fff;
+      box-shadow: 0 24px 80px rgba(16, 24, 40, .18)
+    }
+
+    .modal-overlay.active .modal {
+      transform: none
+    }
+
+    .modal h2 {
+      margin-bottom: 4px;
+      font-weight: 600;
+      font-size: 1.12rem
+    }
+
+    .modal .sub {
+      font-family: var(--mono);
+      font-size: .72rem;
+      margin-bottom: 18px;
+      letter-spacing: 1.4px;
+      color: var(--mut)
     }
 
     .float-field {
@@ -1086,7 +709,7 @@
       top: 50%;
       transform: translateY(-50%);
       font-size: .92rem;
-      color: #687080;
+      color: var(--mut);
       pointer-events: none;
       transition: top .15s, font-size .15s, color .15s, padding .15s;
       background: transparent;
@@ -1117,12 +740,14 @@
       color: var(--zed)
     }
 
+    .float-field.has-eye input {
+      padding-right: 42px
+    }
+
     .float-field .toggle-password {
       position: absolute;
       right: 6px;
       bottom: 3px;
-      top: auto;
-      transform: none;
       width: 32px;
       height: 32px;
       display: grid;
@@ -1130,16 +755,7 @@
       background: 0;
       border: 0;
       cursor: pointer;
-      padding: 0;
       color: var(--sub)
-    }
-
-    .float-field .password-input-wrapper {
-      position: static
-    }
-
-    .float-field.has-eye input {
-      padding-right: 42px
     }
 
     .float-field .toggle-password svg {
@@ -1148,13 +764,48 @@
       fill: currentColor
     }
 
+    .form-group {
+      margin-bottom: 14px
+    }
+
+    .form-group textarea,
+    .export-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fbfbfc;
+      color: var(--ink);
+      resize: vertical;
+      transition: .15s
+    }
+
+    .form-group textarea {
+      min-height: 70px;
+      font-family: inherit;
+      font-size: .92rem
+    }
+
+    .export-textarea {
+      height: 150px;
+      padding: 11px;
+      font-family: var(--mono);
+      font-size: .78rem;
+      margin-bottom: 12px
+    }
+
+    .form-group textarea:focus,
+    .export-textarea:focus {
+      outline: 0;
+      border-color: var(--zed);
+      box-shadow: 0 0 0 3px rgba(23, 73, 216, .1)
+    }
+
     .generator {
-      border: 1px solid var(--line2);
+      border: 1px solid #e2e5e9;
       margin-top: 16px;
       border-radius: 6px;
       background: #f5f6f8;
-      border-color: #e2e5e9;
-      padding: 0 !important;
       overflow: hidden
     }
 
@@ -1192,7 +843,7 @@
       grid-template-rows: 0fr;
       opacity: 0;
       transition: grid-template-rows .45s cubic-bezier(.32, .72, .28, 1), opacity .35s ease;
-      padding: 0 16px !important
+      padding: 0 16px
     }
 
     .generator.open .generator-body {
@@ -1215,8 +866,158 @@
       padding-bottom: 16px
     }
 
-    @media(prefers-reduced-motion:reduce) {
+    .generated-password {
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: .95rem;
+      text-align: center;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      margin-bottom: 12px;
+      min-height: 48px;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink)
+    }
 
+    .length-slider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: .84rem;
+      color: var(--sub)
+    }
+
+    .length-slider input {
+      flex: 1;
+      accent-color: var(--zed)
+    }
+
+    .length-value {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .generator-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .82rem;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--sub);
+      cursor: pointer;
+      position: relative
+    }
+
+    .checkbox-label input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0
+    }
+
+    .checkbox-label span {
+      width: 15px;
+      height: 15px;
+      border: 1px solid #aeb5bf;
+      border-radius: 4px;
+      display: grid;
+      place-items: center
+    }
+
+    .checkbox-label span svg {
+      width: 11px;
+      height: 11px;
+      fill: #fff;
+      opacity: 0
+    }
+
+    .checkbox-label input:checked+span {
+      background: var(--zed);
+      border-color: var(--zed)
+    }
+
+    .checkbox-label input:checked+span svg {
+      opacity: 1
+    }
+
+    .checkbox-label:focus-within {
+      outline: 2px solid var(--zed);
+      outline-offset: 2px
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 11px
+    }
+
+    .file-input-wrapper {
+      position: relative
+    }
+
+    .file-input-wrapper input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer
+    }
+
+    .file-input-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px 14px;
+      border: 1px dashed #cbd1db;
+      border-radius: 5px;
+      background: #f7f8fa;
+      color: var(--sub);
+      font-size: .86rem;
+      margin-bottom: 12px;
+      cursor: pointer;
+      position: relative
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      padding: 11px 20px;
+      font-size: .86rem;
+      opacity: 0;
+      transition: .25s;
+      z-index: 99;
+      border-radius: 5px;
+      background: #e7edf5;
+      color: #15191e
+    }
+
+    .toast.show {
+      transform: translateX(-50%);
+      opacity: 1
+    }
+
+    @media(prefers-reduced-motion:reduce) {
       *,
       *::before,
       *::after {
@@ -1226,59 +1027,11 @@
     }
 
     @media(max-width:600px) {
-      .password-item {
-        flex-wrap: wrap;
-        display: grid;
-        grid-template-columns: 36px minmax(0, 1fr);
-        gap: 10px 12px;
-        padding: 13px 12px
-      }
-
-      .password-info {
-        grid-column: 2;
-        grid-row: 1;
-        width: auto;
-        order: initial
-      }
-
-      .password-actions {
-        grid-column: 2;
-        width: 100%;
-        justify-content: flex-start;
-        gap: 6px;
-        order: initial
-      }
-
       .wrap {
-        padding: 0 16px 16px !important
-      }
-
-      .wrap::before {
-        left: 16px
-      }
-
-      .wrap::after {
-        right: 16px
-      }
-
-      .top::before,
-      .top::after,
-      .bar::before,
-      .bar::after,
-      .hint::before,
-      .hint::after {
-        left: -16px;
-        right: -16px
-      }
-
-      .top::before,
-      .bar::before,
-      .hint::before {
-        background-position: left 12px center, right 12px center
+        padding: 0 16px 16px
       }
 
       .top {
-        align-items: center;
         flex-wrap: wrap;
         padding: 14px 0
       }
@@ -1292,7 +1045,6 @@
       }
 
       .top-actions {
-        width: auto;
         justify-content: flex-end;
         flex-wrap: wrap
       }
@@ -1309,51 +1061,39 @@
         margin-left: auto
       }
 
-      body .password-item {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: flex-start !important;
-        height: auto !important;
-        min-height: 0 !important;
+      .password-item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        min-height: 116px;
         gap: 10px 12px;
         padding: 13px 12px
       }
 
-      body .password-item .favicon {
-        flex-shrink: 0 !important;
+      .password-item .favicon {
         align-self: flex-start
       }
 
-      body .password-info {
-        flex: 1 1 calc(100% - 48px) !important;
-        min-width: 0 !important;
-        width: auto !important;
-        order: initial
+      .password-info {
+        flex: 1 1 calc(100% - 48px)
       }
 
-      body .password-actions {
-        flex: 1 1 100% !important;
-        width: 100% !important;
-        justify-content: flex-end !important;
-        gap: 6px !important;
-        order: initial;
+      .password-actions {
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: flex-end;
         flex-wrap: wrap;
         margin-top: 2px
       }
 
-      body .password-title,
-      body .password-username {
-        white-space: normal !important;
+      .password-title,
+      .password-username {
+        white-space: normal;
         overflow-wrap: anywhere
       }
 
-      body .password-item::before {
-        top: 10px !important;
-        bottom: 10px !important
-      }
-
-      body .password-item {
-        min-height: 116px !important
+      .password-item::before {
+        top: 10px;
+        bottom: 10px
       }
 
       .modal {
@@ -1376,8 +1116,9 @@
         </div>
       </div>
       <div class="top-actions">
-        <div class="n">共 <b id="totalCount">0</b> 项</div><button class="btn" onclick="clearAllPasswords()">清空</button><button class="btn" onclick="openExportModal()">导出
-        </button><button class="btn" onclick="openImportModal()">导入 </button>
+        <button class="btn" onclick="clearAllPasswords()">清空</button>
+        <button class="btn" onclick="openExportModal()">导出</button>
+        <button class="btn" onclick="openImportModal()">导入</button>
       </div>
     </div>
 
@@ -1385,10 +1126,20 @@
       <div class="search"><svg viewBox="0 0 24 24">
           <path
             d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-        </svg><input id="searchInput" placeholder="搜索网站、账号" oninput="filterPasswords()"><span class="key">/</span></div>
+        </svg><input id="searchInput" placeholder="搜索网站、账号" oninput="renderPasswords()"><span class="key">/</span></div>
       <button class="btn btn-zed" onclick="openModal('add')">新增 <span class="key">N</span></button>
     </div>
-    <div class="hint"><span>密码列表</span><span id="listHint"></span></div>
+    <div class="hint">
+      <span>密码列表</span>
+      <div class="hint-right">
+        <div class="sort-tabs" role="group" aria-label="排序方式">
+          <button type="button" class="sort-btn active" data-sort="default" onclick="setSort('default')">默认</button>
+          <button type="button" class="sort-btn" data-sort="name" onclick="setSort('name')">名称</button>
+          <button type="button" class="sort-btn" data-sort="newest" onclick="setSort('newest')">最新</button>
+        </div>
+        <span id="listHint"></span>
+      </div>
+    </div>
     <div class="password-list" id="passwordList"></div>
   </div>
   <div class="modal-overlay" id="passwordModal">
@@ -1400,12 +1151,15 @@
         <div class="float-field"><input id="siteName" required placeholder="网站名称 *"><label>网站名称 *</label></div>
         <div class="float-field"><input id="url" placeholder="网站链接"><label>网站链接</label></div>
         <div class="float-field"><input id="username" required placeholder="账号 *"><label>账号 *</label></div>
-        <div class="float-field has-eye"><input type="password" id="password" required placeholder="密码 *"><label>密码
-            *</label><button type="button" class="toggle-password" onclick="togglePasswordVisibility()"><svg
+        <div class="float-field has-eye"><input type="password" id="password" required placeholder="密码 *" oninput="updateStrength()"><label>密码 *</label><button type="button" class="toggle-password" onclick="togglePasswordVisibility()"><svg
               id="eyeIcon" viewBox="0 0 24 24">
               <path
                 d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
             </svg></button></div>
+        <div class="strength-meter" id="strengthMeter">
+          <div class="strength-bars"><span class="strength-bar"></span><span class="strength-bar"></span><span class="strength-bar"></span></div>
+          <span class="strength-label" id="strengthLabel"></span>
+        </div>
         <div class="form-group"><textarea id="notes" placeholder="备注..."></textarea></div>
         <div class="generator" id="generatorBox">
           <button type="button" class="generator-head" onclick="toggleGenerator()">密码生成器<svg class="gen-arrow"
@@ -1447,16 +1201,18 @@
       </form>
     </div>
   </div>
-  <div class="modal-overlay import-export-modal" id="exportModal">
+  <div class="modal-overlay" id="exportModal">
     <div class="modal">
       <h2>导出密码</h2>
       <div class="sub">EXPORT — JSON</div>
-      <p style="color:var(--sub);margin-bottom:12px;font-size:.86rem">密码数据已下载，请妥善保存。</p>
-      <div class="modal-actions"><button
-          type="button" class="btn btn-dark" onclick="closeExportModal()">完成</button></div>
+      <p style="color:var(--sub);margin-bottom:12px;font-size:.86rem">密码数据已下载，也可以直接复制 JSON 文本保存。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="copyExportJson()">复制 JSON</button>
+        <button type="button" class="btn btn-dark" onclick="closeExportModal()">完成</button>
+      </div>
     </div>
   </div>
-  <div class="modal-overlay import-export-modal" id="importModal">
+  <div class="modal-overlay" id="importModal">
     <div class="modal">
       <h2>导入密码</h2>
       <div class="sub">IMPORT — JSON</div>
@@ -1466,87 +1222,565 @@
           type="button" class="btn btn-green" onclick="importPasswords()">导入</button></div>
     </div>
   </div>
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <h2 id="confirmTitle">确认操作</h2>
+      <div class="sub">VAULT — CONFIRM</div>
+      <p id="confirmMessage" style="color:var(--sub);margin-bottom:4px;font-size:.88rem;line-height:1.55"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeConfirmModal()">取消</button>
+        <button type="button" class="btn btn-green" id="confirmOkBtn" onclick="executeConfirm()">确定</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
   <script>
-    let passwords = JSON.parse(localStorage.getItem('passwords')) || [];
-    function getFaviconHtml(url, siteName) { 
-      let hasLink = false; 
-      if (url && String(url).trim()) { 
-        try { 
-          let u = new URL(String(url).trim()); 
-          if (u.hostname) hasLink = true 
-        } catch (e) { hasLink = false } 
-      } 
-      if (hasLink) { 
-        return '<div class="favicon fav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div>' 
-      } 
-      return '<div class="favicon fav-nolink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div>' }
-    function renderPasswords() {
-      let list = document.getElementById('passwordList'); 
-      let q = document.getElementById('searchInput').value.toLowerCase(); 
-      let f = passwords.map((p, i) => ({ p: p, i: i })).filter(x => x.p.siteName.toLowerCase().includes(q) || x.p.username.toLowerCase().includes(q)); 
-      document.getElementById('totalCount').textContent = passwords.length; document.getElementById('listHint').textContent = f.length + ' 项'; 
-      if (f.length === 0) {
-        let emptyIcon = '<div class="empty-mark"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>';
-        list.innerHTML = '<div class="empty">' + emptyIcon + '<h3>' + (passwords.length === 0 ? '还没有密码' : '没有匹配结果') + '</h3><p>' + (passwords.length === 0 ? '点击新增，添加第一条' : '换个关键词试试') + '</p>' + (passwords.length === 0 ? '<button type="button" class="btn btn-zed" onclick="openModal(\'add\')">新增密码</button>' : '') + '</div>';
-        return
+    const EYE_OPEN_PATH = 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z';
+    const EYE_CLOSED_PATH = 'M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z';
+    let toastTimer = null;
+    let confirmHandler = null;
+    let sortMode = loadSortMode();
+
+    function loadSortMode() {
+      try {
+        let m = localStorage.getItem('passwords_sort');
+        return ['default', 'name', 'newest'].includes(m) ? m : 'default';
+      } catch (e) {
+        return 'default';
       }
-      list.innerHTML = f.map(x => { 
-        let p = x.p; 
-        let index = x.i; 
-        let fav = getFaviconHtml(p.url || '', p.siteName); 
-        let name = p.url ? '<a href="' + p.url + '" target="_blank">' + escapeHtml(p.siteName) + '</a>' : escapeHtml(p.siteName); 
-        let notes = p.notes ? '<div class="password-username">' + escapeHtml(p.notes.substring(0, 30)) + '</div>' : ''; 
-        let svgCopy = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'; 
-        let svgEdit = '<svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>'; 
-        let svgDel = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>'; 
-        return '<div class="password-item">' + fav + '<div class="password-info"><div class="password-title">' + name + '</div><div class="password-username">' + escapeHtml(p.username) + '</div>' + notes + '<div class="password-meta">' + escapeHtml(formatDate(p.createdAt)) + '</div></div><div class="password-actions"><button class="icon-btn copy-btn" title="复制" data-pwd="' + encodeURIComponent(p.password || '') + '" onclick="copyPassword(this)">' + svgCopy + '</button><button class="icon-btn" title="编辑" onclick="editPassword(' + index + ')">' + svgEdit + '</button><button class="icon-btn danger" title="删除" onclick="deletePassword(' + index + ')">' + svgDel + '</button></div></div>' }).join('')
     }
-    function escapeHtml(t) { let d = document.createElement('div'); d.textContent = t; return d.innerHTML }
-    function formatDate(v) { if (!v) return ''; let s = String(v).trim(); let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0'); let d = new Date(s); if (!isNaN(d)) return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return s }
-    function filterPasswords() { renderPasswords() }
-    function openModal(mode, index = -1) { 
-      let m = document.getElementById('passwordModal'); 
-      let t = document.getElementById('modalTitle'); 
-      let f = document.getElementById('passwordForm'); 
-      if (mode === 'add') { 
-        t.textContent = '新增密码'; 
-        f.reset(); 
-        document.getElementById('editIndex').value = -1; 
-        document.getElementById('generatedPassword').textContent = '点击生成' 
-      } else { 
-        t.textContent = '编辑密码'; 
-        let p = passwords[index]; 
+
+    function normalizeItem(p) {
+      if (!p || typeof p !== 'object') return null;
+      let siteName = String(p.siteName ?? '').trim();
+      let username = String(p.username ?? '').trim();
+      let password = String(p.password ?? '');
+      if (!siteName || !username || !password) return null;
+      return {
+        siteName: siteName,
+        url: String(p.url ?? '').trim(),
+        username: username,
+        password: password,
+        notes: String(p.notes ?? ''),
+        createdAt: p.createdAt ? String(p.createdAt) : '',
+        pinned: Boolean(p.pinned)
+      };
+    }
+
+    function itemKey(p) {
+      return [p.siteName, p.url, p.username, p.password].join('\u0000');
+    }
+
+    function loadPasswords() {
+      try {
+        let raw = JSON.parse(localStorage.getItem('passwords'));
+        if (!Array.isArray(raw)) return [];
+        return raw.map(normalizeItem).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let passwords = loadPasswords();
+
+    function getSafeUrl(url) {
+      let raw = String(url ?? '').trim();
+      if (!raw) return '';
+      let parsed = null;
+      try {
+        parsed = new URL(raw);
+      } catch (e) {
+        if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(raw) && !/\s/.test(raw) && raw.includes('.')) {
+          try {
+            parsed = new URL('https://' + raw);
+          } catch (e2) {
+            parsed = null;
+          }
+        }
+      }
+      if (parsed && (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname) {
+        return parsed.href;
+      }
+      return '';
+    }
+
+    function getFaviconHtml(safeUrl) {
+      if (safeUrl) {
+        return '<div class="favicon fav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div>';
+      }
+      return '<div class="favicon fav-nolink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div>';
+    }
+
+    function setSort(mode) {
+      if (!['default', 'name', 'newest'].includes(mode)) return;
+      sortMode = mode;
+      try { localStorage.setItem('passwords_sort', mode); } catch (e) {}
+      syncSortButtons();
+      renderPasswords();
+    }
+
+    function syncSortButtons() {
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sort') === sortMode);
+      });
+    }
+
+    function togglePin(i) {
+      if (!passwords[i]) return;
+      passwords[i].pinned = !passwords[i].pinned;
+      saveToStorage();
+      renderPasswords();
+      showToast(passwords[i].pinned ? '已置顶' : '已取消置顶');
+    }
+
+    function renderPasswords() {
+      let list = document.getElementById('passwordList');
+      let q = document.getElementById('searchInput').value.toLowerCase();
+      let f = passwords
+        .map((p, i) => ({ p: p, i: i }))
+        .filter(x => String(x.p.siteName ?? '').toLowerCase().includes(q) || String(x.p.username ?? '').toLowerCase().includes(q));
+      f.sort((a, b) => {
+        let pinDiff = (b.p.pinned ? 1 : 0) - (a.p.pinned ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
+        if (sortMode === 'name') {
+          return a.p.siteName.localeCompare(b.p.siteName, 'zh-CN');
+        }
+        if (sortMode === 'newest') {
+          let da = formatDate(a.p.createdAt);
+          let db = formatDate(b.p.createdAt);
+          if (da !== db) return db.localeCompare(da);
+          return b.i - a.i;
+        }
+        return a.i - b.i;
+      });
+      document.getElementById('listHint').textContent = f.length + ' 项';
+      if (f.length === 0) {
+        let emptyIcon = '<div class="empty-mark"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div>';
+        list.innerHTML = '<div class="empty">' + emptyIcon + '<h3>' + (passwords.length === 0 ? '还没有密码' : '没有匹配结果') + '</h3><p>' + (passwords.length === 0 ? '点击新增，添加第一条' : '换个关键词试试') + '</p>' + (passwords.length === 0 ? '<button type="button" class="btn btn-zed" onclick="openModal(\'add\')">新增密码</button>' : '') + '</div>';
+        return;
+      }
+      list.innerHTML = f.map(x => {
+        let p = x.p;
+        let index = x.i;
+        let safeUrl = getSafeUrl(p.url);
+        let fav = getFaviconHtml(safeUrl);
+        let name = safeUrl
+          ? '<a href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(p.siteName) + '</a>'
+          : escapeHtml(p.siteName);
+        let notesText = String(p.notes ?? '');
+        let notesPreview = notesText.length > 30 ? notesText.substring(0, 30) + '...' : notesText;
+        let notes = notesText ? '<div class="password-username">' + escapeHtml(notesPreview) + '</div>' : '';
+        let svgCopy = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+        let svgPin = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+        let svgEdit = '<svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>';
+        let svgDel = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+        return '<div class="password-item' + (p.pinned ? ' is-pinned' : '') + '">' + fav + '<div class="password-info"><div class="password-title">' + name + '</div><div class="password-username copy-user" data-copy="' + encodeURIComponent(p.username) + '" onclick="copyText(this, \'已复制账号\')">' + escapeHtml(p.username) + '</div>' + notes + '<div class="password-meta">' + escapeHtml(formatDate(p.createdAt)) + '</div></div><div class="password-actions"><button class="icon-btn copy-btn" aria-label="复制密码" data-copy="' + encodeURIComponent(p.password || '') + '" onclick="copyText(this, \'已复制密码\')">' + svgCopy + '</button><button class="icon-btn pin-btn' + (p.pinned ? ' pinned' : '') + '" aria-label="' + (p.pinned ? '取消置顶' : '置顶') + '" onclick="togglePin(' + index + ')">' + svgPin + '</button><button class="icon-btn" aria-label="编辑" onclick="openModal(\'edit\', ' + index + ')">' + svgEdit + '</button><button class="icon-btn danger" aria-label="删除" onclick="deletePassword(' + index + ')">' + svgDel + '</button></div></div>';
+      }).join('');
+    }
+
+    function escapeHtml(t) {
+      return String(t ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(v) {
+      if (!v) return '';
+      let s = String(v).trim();
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m) return m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
+      let d = new Date(s);
+      if (!isNaN(d)) return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      return s;
+    }
+
+    function calcStrength(pwd) {
+      if (!pwd) return 0;
+      let score = 0;
+      if (pwd.length >= 8) score++;
+      if (pwd.length >= 12) score++;
+      let types = 0;
+      if (/[0-9]/.test(pwd)) types++;
+      if (/[a-z]/.test(pwd)) types++;
+      if (/[A-Z]/.test(pwd)) types++;
+      if (/[^A-Za-z0-9]/.test(pwd)) types++;
+      if (types >= 2) score++;
+      if (types >= 3 && pwd.length >= 10) score++;
+      if (pwd.length < 6) return 1;
+      if (score <= 1) return 1;
+      if (score <= 3) return 2;
+      return 3;
+    }
+
+    function updateStrength() {
+      let meter = document.getElementById('strengthMeter');
+      let label = document.getElementById('strengthLabel');
+      let level = calcStrength(document.getElementById('password').value);
+      meter.className = 'strength-meter' + (level ? ' visible s-' + level : '');
+      label.textContent = level === 1 ? '弱' : level === 2 ? '中' : level === 3 ? '强' : '';
+    }
+
+    function setPasswordVisibility(visible) {
+      let i = document.getElementById('password');
+      let iconPath = document.querySelector('#eyeIcon path');
+      i.type = visible ? 'text' : 'password';
+      if (iconPath) iconPath.setAttribute('d', visible ? EYE_CLOSED_PATH : EYE_OPEN_PATH);
+    }
+
+    function openModal(mode, index = -1) {
+      let m = document.getElementById('passwordModal');
+      let t = document.getElementById('modalTitle');
+      let f = document.getElementById('passwordForm');
+      setPasswordVisibility(false);
+      document.getElementById('generatorBox').classList.remove('open');
+      if (mode === 'add') {
+        t.textContent = '新增密码';
+        f.reset();
+        document.getElementById('editIndex').value = -1;
+        document.getElementById('generatedPassword').textContent = '点击生成';
+        updateLengthDisplay();
+        updateStrength();
+        m.classList.add('active');
+        setTimeout(() => document.getElementById('siteName').focus(), 50);
+      } else {
+        let p = passwords[index];
+        if (!p) return;
+        t.textContent = '编辑密码';
         document.getElementById('editIndex').value = index;
-        document.getElementById('siteName').value = p.siteName; 
-        document.getElementById('url').value = p.url || ''; 
-        document.getElementById('username').value = p.username; 
-        document.getElementById('password').value = p.password; 
-        document.getElementById('notes').value = p.notes || ''; 
-        document.getElementById('generatedPassword').textContent = '点击生成' 
-      } m.classList.add('active') }
-    function closeModal() { document.getElementById('passwordModal').classList.remove('active') }
-    function savePassword(e) { e.preventDefault(); let i = parseInt(document.getElementById('editIndex').value); let n = new Date(); let ds = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); let d = { siteName: document.getElementById('siteName').value, url: document.getElementById('url').value, username: document.getElementById('username').value, password: document.getElementById('password').value, notes: document.getElementById('notes').value }; if (i === -1) { d.createdAt = ds; passwords.push(d); showToast('已添加') } else { d.createdAt = passwords[i].createdAt || ds; passwords[i] = d; showToast('已更新') } saveToStorage(); renderPasswords(); closeModal() }
-    function editPassword(i) { openModal('edit', i) }
-    function deletePassword(i) { if (confirm('确定删除这条记录吗？')) { passwords.splice(i, 1); saveToStorage(); renderPasswords(); showToast('已删除') } }
-    function clearAllPasswords() { if (confirm('确定要清空所有密码数据吗？此操作不可恢复！')) { passwords = []; saveToStorage(); renderPasswords(); showToast('已清空所有数据') } }
-    function copyPassword(a, b) { let pwd = ''; if (a && a.getAttribute && a.hasAttribute('data-pwd')) { pwd = decodeURIComponent(a.getAttribute('data-pwd') || '') } else if (typeof a === 'string') { pwd = a } else { pwd = b || '' } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(pwd).then(() => { showToast('已复制') }).catch(() => { fallbackCopy(pwd) }) } else { fallbackCopy(pwd) } }
-    function fallbackCopy(t) { try { let ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('已复制') } catch (e) { showToast('复制失败') } }
-    function togglePasswordVisibility() { let i = document.getElementById('password'); i.type = i.type === 'password' ? 'text' : 'password' }
-    function toggleGenerator() { document.getElementById('generatorBox').classList.toggle('open') }
-    function generatePassword() { let len = parseInt(document.getElementById('passwordLength').value); let c = ''; if (document.getElementById('useNumbers').checked) c += '0123456789'; if (document.getElementById('useUppercase').checked) c += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; if (document.getElementById('useLowercase').checked) c += 'abcdefghijklmnopqrstuvwxyz'; if (document.getElementById('useSpecial').checked) c += '!@#$%^&*()_+-=[]{}|;:,.<>?'; if (!c) { showToast('至少选一种字符'); return } let s = ''; let a = new Uint32Array(len); crypto.getRandomValues(a); for (let k = 0; k < len; k++)s += c[a[k] % c.length]; document.getElementById('generatedPassword').textContent = s; document.getElementById('password').value = s }
-    function updateLengthDisplay() { document.getElementById('lengthValue').textContent = document.getElementById('passwordLength').value }
-    function openExportModal() { if (!passwords.length) { showToast('没有可导出的数据'); return } document.getElementById('exportModal').classList.add('active'); let b = new Blob([JSON.stringify(passwords, null, 2)], { type: 'application/json' }); let u = URL.createObjectURL(b); let x = document.createElement('a'); x.href = u; x.download = 'passwords.json'; document.body.appendChild(x); x.click(); setTimeout(() => { document.body.removeChild(x); URL.revokeObjectURL(u) }, 100) }
-    function closeExportModal() { document.getElementById('exportModal').classList.remove('active') }
-    function openImportModal() { document.getElementById('importData').value = ''; document.getElementById('importModal').classList.add('active'); if (!document.getElementById('importFileInput')) { let w = document.createElement('div'); w.className = 'file-input-wrapper'; w.innerHTML = '<label class="file-input-label">选择 json 文件导入<input type="file" id="importFileInput" accept="application/json"></label>'; let m = document.getElementById('importModal').querySelector('.modal'); m.insertBefore(w, m.querySelector('.export-textarea')); document.getElementById('importFileInput').addEventListener('change', function (e) { let f = e.target.files[0]; if (!f) return; let r = new FileReader(); r.onload = function (ev) { document.getElementById('importData').value = ev.target.result }; r.readAsText(f) }) } }
-    function closeImportModal() { document.getElementById('importModal').classList.remove('active') }
-    function importPasswords() { let d = document.getElementById('importData').value.trim(); if (!d) { showToast('请粘贴数据或选择文件'); return } try { let im = JSON.parse(d); if (!Array.isArray(im)) throw 0; if (!im.every(p => p.siteName && p.username && p.password)) throw 0; if (confirm('确定导入 ' + im.length + ' 条吗？')) { passwords = passwords.concat(im); saveToStorage(); renderPasswords(); closeImportModal(); showToast('已导入 ' + im.length + ' 条') } } catch (e) { showToast('数据格式错误') } }
-    function saveToStorage() { localStorage.setItem('passwords', JSON.stringify(passwords)) }
-    function showToast(m) { let t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200) }
-    document.getElementById('passwordModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal() });
-    document.getElementById('exportModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeExportModal() });
-    document.getElementById('importModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeImportModal() });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeExportModal(); closeImportModal() } if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); document.getElementById('searchInput').focus() } if ((e.key === 'n' || e.key === 'N') && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && !document.querySelector('.modal-overlay.active')) { openModal('add') } });
+        document.getElementById('siteName').value = p.siteName;
+        document.getElementById('url').value = p.url || '';
+        document.getElementById('username').value = p.username;
+        document.getElementById('password').value = p.password;
+        document.getElementById('notes').value = p.notes || '';
+        document.getElementById('generatedPassword').textContent = '点击生成';
+        updateLengthDisplay();
+        updateStrength();
+        m.classList.add('active');
+      }
+    }
+
+    function closeModal() { document.getElementById('passwordModal').classList.remove('active'); }
+
+    function openConfirm({ title = '确认操作', message = '', okText = '确定', danger = false, onConfirm }) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      let okBtn = document.getElementById('confirmOkBtn');
+      okBtn.textContent = okText;
+      okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-green');
+      confirmHandler = onConfirm;
+      document.getElementById('confirmModal').classList.add('active');
+      setTimeout(() => okBtn.focus(), 50);
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('active');
+      confirmHandler = null;
+    }
+
+    function executeConfirm() {
+      let fn = confirmHandler;
+      closeConfirmModal();
+      if (typeof fn === 'function') fn();
+    }
+
+    function savePassword(e) {
+      e.preventDefault();
+      let siteName = document.getElementById('siteName').value.trim();
+      let url = document.getElementById('url').value.trim();
+      let username = document.getElementById('username').value.trim();
+      let password = document.getElementById('password').value;
+      let notes = document.getElementById('notes').value;
+      if (!siteName || !username || !password) {
+        showToast('网站名称、账号和密码不能为空');
+        return;
+      }
+      let i = parseInt(document.getElementById('editIndex').value, 10);
+      let n = new Date();
+      let ds = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+      let d = { siteName: siteName, url: url, username: username, password: password, notes: notes, pinned: false };
+      if (i === -1) {
+        d.createdAt = ds;
+        passwords.push(d);
+        showToast('已添加');
+      } else if (passwords[i]) {
+        d.createdAt = passwords[i].createdAt || ds;
+        d.pinned = Boolean(passwords[i].pinned);
+        passwords[i] = d;
+        showToast('已更新');
+      }
+      saveToStorage();
+      renderPasswords();
+      closeModal();
+    }
+
+    function deletePassword(i) {
+      let p = passwords[i];
+      if (!p) return;
+      openConfirm({
+        title: '删除密码',
+        message: '确定删除「' + p.siteName + '」这条记录吗？此操作不可恢复。',
+        okText: '删除',
+        danger: true,
+        onConfirm: () => {
+          passwords.splice(i, 1);
+          saveToStorage();
+          renderPasswords();
+          showToast('已删除');
+        }
+      });
+    }
+
+    function clearAllPasswords() {
+      if (!passwords.length) {
+        showToast('没有可清空的数据');
+        return;
+      }
+      openConfirm({
+        title: '清空所有密码',
+        message: '确定要清空全部 ' + passwords.length + ' 条密码数据吗？此操作不可恢复。',
+        okText: '全部清空',
+        danger: true,
+        onConfirm: () => {
+          passwords = [];
+          saveToStorage();
+          renderPasswords();
+          showToast('已清空所有数据');
+        }
+      });
+    }
+
+    function copyRawText(text, msg = '已复制') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => { showToast(msg); }).catch(() => { fallbackCopy(text, msg); });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function copyText(btn, msg = '已复制') {
+      let text = decodeURIComponent(btn.getAttribute('data-copy') || '');
+      copyRawText(text, msg);
+    }
+
+    function fallbackCopy(t, msg = '已复制') {
+      try {
+        let ta = document.createElement('textarea');
+        ta.value = t;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? msg : '复制失败');
+      } catch (e) {
+        showToast('复制失败');
+      }
+    }
+
+    function togglePasswordVisibility() {
+      let i = document.getElementById('password');
+      setPasswordVisibility(i.type === 'password');
+    }
+
+    function toggleGenerator() { document.getElementById('generatorBox').classList.toggle('open'); }
+
+    function randomIndex(max) {
+      let limit = Math.floor(0x100000000 / max) * max;
+      let buf = new Uint32Array(1);
+      do {
+        crypto.getRandomValues(buf);
+      } while (buf[0] >= limit);
+      return buf[0] % max;
+    }
+
+    function generatePassword() {
+      let len = parseInt(document.getElementById('passwordLength').value, 10);
+      let sets = [];
+      if (document.getElementById('useNumbers').checked) sets.push('0123456789');
+      if (document.getElementById('useUppercase').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+      if (document.getElementById('useLowercase').checked) sets.push('abcdefghijklmnopqrstuvwxyz');
+      if (document.getElementById('useSpecial').checked) sets.push('!@#$%^&*()_+-=[]{}|;:,.<>?');
+      if (!sets.length) {
+        showToast('至少选一种字符');
+        return;
+      }
+      let all = sets.join('');
+      let chars = sets.map(set => set[randomIndex(set.length)]);
+      while (chars.length < len) {
+        chars.push(all[randomIndex(all.length)]);
+      }
+      for (let i = chars.length - 1; i > 0; i--) {
+        let j = randomIndex(i + 1);
+        let tmp = chars[i];
+        chars[i] = chars[j];
+        chars[j] = tmp;
+      }
+      let s = chars.join('');
+      document.getElementById('generatedPassword').textContent = s;
+      document.getElementById('password').value = s;
+      updateStrength();
+    }
+
+    function updateLengthDisplay() { document.getElementById('lengthValue').textContent = document.getElementById('passwordLength').value; }
+
+    function openExportModal() {
+      if (!passwords.length) {
+        showToast('没有可导出的数据');
+        return;
+      }
+      document.getElementById('exportModal').classList.add('active');
+      let b = new Blob([JSON.stringify(passwords, null, 2)], { type: 'application/json' });
+      let u = URL.createObjectURL(b);
+      let x = document.createElement('a');
+      x.href = u;
+      x.download = 'passwords.json';
+      document.body.appendChild(x);
+      x.click();
+      setTimeout(() => { document.body.removeChild(x); URL.revokeObjectURL(u); }, 1000);
+    }
+
+    function copyExportJson() {
+      if (!passwords.length) return;
+      copyRawText(JSON.stringify(passwords, null, 2), '已复制 JSON');
+    }
+
+    function closeExportModal() { document.getElementById('exportModal').classList.remove('active'); }
+
+    function openImportModal() {
+      document.getElementById('importData').value = '';
+      let existingInput = document.getElementById('importFileInput');
+      if (existingInput) existingInput.value = '';
+      document.getElementById('importModal').classList.add('active');
+      if (!existingInput) {
+        let w = document.createElement('div');
+        w.className = 'file-input-wrapper';
+        w.innerHTML = '<label class="file-input-label">选择 json 文件导入<input type="file" id="importFileInput" accept=".json,application/json"></label>';
+        let m = document.getElementById('importModal').querySelector('.modal');
+        m.insertBefore(w, m.querySelector('.export-textarea'));
+        document.getElementById('importFileInput').addEventListener('change', function (e) {
+          let f = e.target.files[0];
+          if (!f) return;
+          let r = new FileReader();
+          r.onload = function (ev) { document.getElementById('importData').value = ev.target.result; };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+      }
+      setTimeout(() => document.getElementById('importData').focus(), 50);
+    }
+
+    function closeImportModal() { document.getElementById('importModal').classList.remove('active'); }
+
+    function importPasswords() {
+      let d = document.getElementById('importData').value.trim();
+      if (!d) {
+        showToast('请粘贴数据或选择文件');
+        return;
+      }
+      try {
+        let im = JSON.parse(d);
+        if (!Array.isArray(im)) throw 0;
+        if (im.length === 0) {
+          showToast('导入数据为空');
+          return;
+        }
+        let normalized = im.map(normalizeItem);
+        if (normalized.some(item => !item)) throw 0;
+        let seen = new Set(passwords.map(itemKey));
+        let toAdd = [];
+        let skipped = 0;
+        for (let item of normalized) {
+          let k = itemKey(item);
+          if (seen.has(k)) {
+            skipped++;
+          } else {
+            seen.add(k);
+            toAdd.push(item);
+          }
+        }
+        if (toAdd.length === 0) {
+          showToast('数据均已存在，未新增记录');
+          return;
+        }
+        let msg = skipped > 0
+          ? '将导入 ' + toAdd.length + ' 条新记录（自动跳过 ' + skipped + ' 条重复）。'
+          : '确定导入 ' + toAdd.length + ' 条密码记录吗？';
+        openConfirm({
+          title: '确认导入',
+          message: msg,
+          okText: '确认导入',
+          onConfirm: () => {
+            passwords = passwords.concat(toAdd);
+            saveToStorage();
+            renderPasswords();
+            closeImportModal();
+            showToast(skipped > 0 ? '已导入 ' + toAdd.length + ' 条（跳过 ' + skipped + ' 条重复）' : '已导入 ' + toAdd.length + ' 条');
+          }
+        });
+      } catch (e) {
+        showToast('数据格式错误');
+      }
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem('passwords', JSON.stringify(passwords));
+      } catch (e) {
+        showToast('本地保存失败，请检查存储空间');
+      }
+    }
+
+    function showToast(m) {
+      let t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('passwordModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+    document.getElementById('exportModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeExportModal(); });
+    document.getElementById('importModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeImportModal(); });
+    document.getElementById('confirmModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeConfirmModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('confirmModal').classList.contains('active')) {
+          closeConfirmModal();
+          return;
+        }
+        if (document.querySelector('.modal-overlay.active')) {
+          closeModal();
+          closeExportModal();
+          closeImportModal();
+          return;
+        }
+        let search = document.getElementById('searchInput');
+        if (document.activeElement === search) {
+          if (search.value) {
+            search.value = '';
+            renderPasswords();
+          } else {
+            search.blur();
+          }
+        }
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      let tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === '/') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      } else if ((e.key === 'n' || e.key === 'N') && !document.querySelector('.modal-overlay.active')) {
+        e.preventDefault();
+        openModal('add');
+      }
+    });
+    syncSortButtons();
     renderPasswords();
   </script>
 </body>
