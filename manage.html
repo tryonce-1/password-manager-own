@@ -15,6 +15,8 @@
       color-scheme: light;
       --bg: #f7f7f5;
       --card: #ffffff;
+      --surface: #fbfbfc;
+      --hover: #f3f5f8;
       --line: #dedfdf;
       --line2: #ececea;
       --ink: #1b1d21;
@@ -22,7 +24,13 @@
       --mut: #687080;
       --zed: #1749d8;
       --zed-d: #103bb8;
-      --danger: #b94545
+      --zed-soft: #eaf0fe;
+      --zed-line: #cbd5f4;
+      --ring: 0 0 0 3px rgba(23, 73, 216, .1);
+      --danger: #b94545;
+      --r-sm: 4px;
+      --r-md: 6px;
+      --r-lg: 8px
     }
 
     * {
@@ -34,6 +42,7 @@
     html,
     body {
       height: 100%;
+      height: 100dvh;
       overflow: hidden
     }
 
@@ -45,15 +54,19 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      min-height: 100dvh;
       align-items: center
     }
 
     button:focus-visible,
-    a:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--zed);
+      outline-offset: 2px
+    }
+
     input:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid var(--zed);
-      outline-offset: 3px
+      outline: 0
     }
 
     .wrap {
@@ -66,6 +79,217 @@
       width: 100%;
       display: flex;
       flex-direction: column
+    }
+
+    .tag-rail {
+      position: absolute;
+      right: calc(100% - 16px);
+      top: 144px;
+      width: 144px;
+      max-height: calc(100% - 168px);
+      display: flex;
+      flex-direction: column;
+      opacity: .52;
+      transition: opacity .22s ease;
+      z-index: 15
+    }
+
+    .tag-rail:hover,
+    .tag-rail:focus-within {
+      opacity: 1
+    }
+
+    .tag-rail-head {
+      font-family: var(--mono);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 12px 8px 8px;
+      color: var(--mut);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      flex-shrink: 0
+    }
+
+    .tag-rail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none
+    }
+
+    .tag-rail-list::-webkit-scrollbar {
+      display: none
+    }
+
+    .tag-rail-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color .14s, color .14s;
+      position: relative
+    }
+
+    .tag-rail-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      border-radius: 1px;
+      background: var(--zed);
+      opacity: 0;
+      transition: opacity .14s
+    }
+
+    .tag-rail-item:hover {
+      background: rgba(27, 29, 33, .045);
+      color: var(--ink)
+    }
+
+    .tag-rail-item.active {
+      background: rgba(23, 73, 216, .06);
+      color: var(--ink);
+      font-weight: 500
+    }
+
+    .tag-rail-item.active::before {
+      opacity: 1
+    }
+
+    .tag-rail-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1
+    }
+
+    .tag-rail-hash {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--mut);
+      flex-shrink: 0;
+      opacity: .7
+    }
+
+    .tag-rail-item.active .tag-rail-hash {
+      color: var(--zed);
+      opacity: .9
+    }
+
+    .tag-rail-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .tag-rail-count {
+      font-family: var(--mono);
+      font-size: .64rem;
+      color: var(--mut);
+      flex-shrink: 0;
+      opacity: .75
+    }
+
+    .tag-rail-item.active .tag-rail-count {
+      color: var(--zed);
+      opacity: .9
+    }
+
+    .tag-rail-divider {
+      height: 1px;
+      background: var(--line2);
+      margin: 5px 8px;
+      flex-shrink: 0
+    }
+
+    .tag-fab {
+      display: none;
+      position: fixed;
+      right: 0;
+      bottom: 28px;
+      z-index: 35;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px 8px 12px;
+      border-radius: var(--r-md) 0 0 var(--r-md);
+      border: 1px solid var(--line);
+      border-right: 0;
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(16, 24, 40, .06);
+      color: var(--sub);
+      font-family: inherit;
+      font-size: .76rem;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: .72;
+      max-width: 132px;
+      transition: opacity .18s, background-color .18s, border-color .18s, color .18s
+    }
+
+    .tag-fab:hover,
+    .tag-fab.open {
+      opacity: 1;
+      background: rgba(255, 255, 255, .96);
+      border-color: #b9c2d0;
+      color: var(--ink)
+    }
+
+    .tag-fab.has-filter {
+      color: var(--zed);
+      border-color: var(--zed-line);
+      opacity: .9
+    }
+
+    .tag-fab svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0
+    }
+
+    .tag-fab-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .tag-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(23, 28, 37, .12)
+    }
+
+    .tag-backdrop.open {
+      display: block
     }
 
     .top,
@@ -153,15 +377,13 @@
       transform: translateY(1px)
     }
 
-    .btn-zed,
-    .btn-green {
+    .btn-zed {
       background: var(--zed);
       border-color: var(--zed);
       color: #fff
     }
 
-    .btn-zed:hover,
-    .btn-green:hover {
+    .btn-zed:hover {
       background: var(--zed-d);
       border-color: var(--zed-d);
       color: #fff
@@ -195,16 +417,10 @@
       font-family: var(--mono);
       font-size: .68rem;
       border: 1px solid #dfe2e7;
-      border-radius: 4px;
+      border-radius: var(--r-sm);
       padding: 1px 5px;
       background: #f7f8fa;
       color: var(--mut)
-    }
-
-    .btn-zed .key {
-      background: rgba(255, 255, 255, .12);
-      border-color: rgba(255, 255, 255, .35);
-      color: #fff
     }
 
     .bar {
@@ -215,21 +431,42 @@
       border-bottom: 1px solid var(--line)
     }
 
+    .add-btn {
+      width: 42px;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .add-btn .add-icon {
+      display: block;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
     .search {
       flex: 1;
       display: flex;
       align-items: center;
       gap: 9px;
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: var(--r-md);
       padding: 0 11px;
       min-height: 42px;
-      background: rgba(255, 255, 255, .88)
+      background: rgba(255, 255, 255, .88);
+      transition: border-color .15s, box-shadow .15s
     }
 
     .search:focus-within {
       border-color: var(--zed);
-      box-shadow: 0 0 0 3px rgba(23, 73, 216, .1)
+      box-shadow: var(--ring)
     }
 
     .search svg {
@@ -252,7 +489,6 @@
     }
 
     #searchInput::placeholder,
-    .form-group textarea::placeholder,
     .export-textarea::placeholder {
       color: #697181
     }
@@ -269,10 +505,18 @@
       letter-spacing: .08em
     }
 
+    #listTitle {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
     .hint-right {
       display: flex;
       align-items: center;
-      gap: 10px
+      gap: 10px;
+      flex-shrink: 0
     }
 
     .sort-tabs {
@@ -449,7 +693,42 @@
       font-family: var(--mono);
       margin-top: 4px;
       color: var(--mut);
-      font-size: .67rem
+      font-size: .67rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .password-tags {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px
+    }
+
+    .item-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line2);
+      background: transparent;
+      color: var(--mut);
+      font-family: 'Outfit', 'Noto Sans SC', sans-serif;
+      font-size: .66rem;
+      font-weight: 400;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color .12s, border-color .12s, color .12s
+    }
+
+    .item-tag:hover,
+    .item-tag.active {
+      background: rgba(23, 73, 216, .06);
+      border-color: #d3daf0;
+      color: var(--zed)
     }
 
     .password-actions {
@@ -600,8 +879,7 @@
 
     .strength-meter.visible {
       opacity: 1;
-      max-height: 24px;
-      margin: -6px 0 14px
+      max-height: 24px
     }
 
     .strength-bars {
@@ -658,7 +936,7 @@
       transform: translateY(8px);
       transition: .2s;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: var(--r-lg);
       padding: 26px;
       background: #fff;
       box-shadow: 0 24px 80px rgba(16, 24, 40, .18)
@@ -687,19 +965,27 @@
       margin-bottom: 14px
     }
 
-    .float-field input {
+    .float-field input,
+    .float-field textarea {
       width: 100%;
       padding: 18px 13px 8px;
       border: 1px solid var(--line);
-      border-radius: 5px;
+      border-radius: var(--r-md);
       font-family: inherit;
       font-size: .92rem;
-      background: #fbfbfc;
+      background: var(--surface);
       color: var(--ink);
       transition: border-color .15s, box-shadow .15s
     }
 
-    .float-field input::placeholder {
+    .float-field textarea {
+      min-height: 76px;
+      resize: vertical;
+      display: block
+    }
+
+    .float-field input::placeholder,
+    .float-field textarea::placeholder {
       color: transparent
     }
 
@@ -720,15 +1006,22 @@
       text-overflow: ellipsis
     }
 
-    .float-field input:focus {
+    .float-field.is-textarea label {
+      top: 24px
+    }
+
+    .float-field input:focus,
+    .float-field textarea:focus {
       outline: 0;
       border-color: var(--zed);
-      box-shadow: 0 0 0 3px rgba(23, 73, 216, .1)
+      box-shadow: var(--ring)
     }
 
     .float-field input:focus+label,
     .float-field input:not(:placeholder-shown)+label,
-    .float-field input:-webkit-autofill+label {
+    .float-field input:-webkit-autofill+label,
+    .float-field textarea:focus+label,
+    .float-field textarea:not(:placeholder-shown)+label {
       top: 0;
       font-size: .72rem;
       color: var(--sub);
@@ -736,7 +1029,8 @@
       padding: 0 6px
     }
 
-    .float-field input:focus+label {
+    .float-field input:focus+label,
+    .float-field textarea:focus+label {
       color: var(--zed)
     }
 
@@ -764,41 +1058,169 @@
       fill: currentColor
     }
 
-    .form-group {
+    .tag-field {
       margin-bottom: 14px
     }
 
-    .form-group textarea,
+    .tag-editor-wrap {
+      position: relative
+    }
+
+    .tag-editor {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-height: 49px;
+      padding: 15px 13px 6px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      cursor: text;
+      transition: border-color .15s, box-shadow .15s
+    }
+
+    .tag-editor:focus-within {
+      border-color: var(--zed);
+      box-shadow: var(--ring)
+    }
+
+    .tag-float-label {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: .92rem;
+      color: var(--mut);
+      pointer-events: none;
+      transition: top .15s, font-size .15s, color .15s, padding .15s;
+      background: transparent;
+      padding: 0 4px;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .tag-editor-wrap:focus-within .tag-float-label,
+    .tag-editor-wrap.has-value .tag-float-label {
+      top: 0;
+      font-size: .72rem;
+      color: var(--sub);
+      background: #fff;
+      padding: 0 6px
+    }
+
+    .tag-editor-wrap:focus-within .tag-float-label {
+      color: var(--zed)
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px 2px 8px;
+      border-radius: 4px;
+      background: #eaf0fe;
+      border: 1px solid #cbd5f4;
+      color: var(--zed);
+      font-size: .78rem;
+      font-weight: 500;
+      line-height: 1.3;
+      max-width: 100%
+    }
+
+    .tag-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .tag-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: .92rem;
+      line-height: 1;
+      opacity: .72;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .tag-chip button:hover {
+      opacity: 1
+    }
+
+    .tag-input {
+      flex: 1;
+      min-width: 80px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: .92rem;
+      color: var(--ink);
+      padding: 2px 0
+    }
+
+    .tag-input::placeholder {
+      color: transparent
+    }
+
+    .tag-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px
+    }
+
+    .tag-suggest-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--sub);
+      border-radius: var(--r-sm);
+      padding: 3px 8px;
+      font-family: inherit;
+      font-size: .73rem;
+      cursor: pointer;
+      transition: background-color .14s, border-color .14s, color .14s
+    }
+
+    .tag-suggest-btn:hover {
+      border-color: #b9c2d0;
+      color: var(--ink);
+      background: var(--hover)
+    }
+
+    .tag-suggest-btn.selected {
+      background: var(--zed-soft);
+      border-color: var(--zed-line);
+      color: var(--zed)
+    }
+
     .export-textarea {
       width: 100%;
+      height: 150px;
       padding: 11px 13px;
       border: 1px solid var(--line);
-      border-radius: 5px;
-      background: #fbfbfc;
+      border-radius: var(--r-md);
+      background: var(--surface);
       color: var(--ink);
       resize: vertical;
-      transition: .15s
-    }
-
-    .form-group textarea {
-      min-height: 70px;
-      font-family: inherit;
-      font-size: .92rem
-    }
-
-    .export-textarea {
-      height: 150px;
-      padding: 11px;
       font-family: var(--mono);
       font-size: .78rem;
-      margin-bottom: 12px
+      margin-bottom: 12px;
+      transition: border-color .15s, box-shadow .15s
     }
 
-    .form-group textarea:focus,
     .export-textarea:focus {
       outline: 0;
       border-color: var(--zed);
-      box-shadow: 0 0 0 3px rgba(23, 73, 216, .1)
+      box-shadow: var(--ring)
     }
 
     .generator {
@@ -988,13 +1410,20 @@
       gap: 8px;
       padding: 28px 14px;
       border: 1px dashed #cbd1db;
-      border-radius: 5px;
-      background: #f7f8fa;
+      border-radius: var(--r-md);
+      background: var(--surface);
       color: var(--sub);
       font-size: .86rem;
       margin-bottom: 12px;
       cursor: pointer;
-      position: relative
+      position: relative;
+      transition: border-color .15s, background-color .15s, color .15s
+    }
+
+    .file-input-label:hover {
+      border-color: var(--zed);
+      background: #f2f5ff;
+      color: var(--zed)
     }
 
     .toast {
@@ -1002,14 +1431,15 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      padding: 11px 20px;
-      font-size: .86rem;
+      padding: 10px 18px;
+      font-size: .84rem;
       opacity: 0;
-      transition: .25s;
+      transition: transform .22s ease, opacity .22s ease;
       z-index: 99;
-      border-radius: 5px;
-      background: #e7edf5;
-      color: #15191e
+      border-radius: var(--r-md);
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, .18)
     }
 
     .toast.show {
@@ -1023,6 +1453,58 @@
       *::after {
         scroll-behavior: auto !important;
         transition: none !important
+      }
+    }
+
+    @media(max-width:1180px) {
+      .tag-fab {
+        display: inline-flex
+      }
+
+      .tag-rail {
+        position: fixed;
+        left: auto;
+        right: 12px;
+        top: auto;
+        bottom: 72px;
+        width: 204px;
+        max-width: calc(100vw - 24px);
+        max-height: 55vh;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        background: rgba(255, 255, 255, .96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 12px 36px rgba(16, 24, 40, .12);
+        z-index: 36;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px) scale(.98);
+        transform-origin: bottom right;
+        transition: opacity .18s ease, transform .18s ease, visibility .18s
+      }
+
+      .tag-rail:hover,
+      .tag-rail:focus-within {
+        opacity: 0
+      }
+
+      .tag-rail.open,
+      .tag-rail.open:hover,
+      .tag-rail.open:focus-within {
+        opacity: 1;
+        visibility: visible;
+        transform: none
+      }
+
+      .tag-rail-head {
+        padding: 4px 8px 6px
+      }
+
+      .tag-rail-item {
+        padding: 8px 9px;
+        font-size: .82rem
       }
     }
 
@@ -1050,15 +1532,17 @@
       }
 
       .bar {
-        flex-wrap: wrap
+        flex-wrap: nowrap;
+        gap: 8px
       }
 
       .bar .search {
-        flex: 1 1 100%
+        flex: 1;
+        min-width: 0
       }
 
-      .bar .btn {
-        margin-left: auto
+      .bar .search .key {
+        display: none
       }
 
       .password-item {
@@ -1126,11 +1610,18 @@
       <div class="search"><svg viewBox="0 0 24 24">
           <path
             d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-        </svg><input id="searchInput" placeholder="搜索网站、账号" oninput="renderPasswords()"><span class="key">/</span></div>
-      <button class="btn btn-zed" onclick="openModal('add')">新增 <span class="key">N</span></button>
+        </svg><input id="searchInput" placeholder="搜索网站、账号、标签" oninput="renderPasswords()"><span class="key">/</span></div>
+      <button class="btn btn-zed add-btn" aria-label="新增密码" onclick="openModal('add')"><svg class="add-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
     </div>
+    <aside class="tag-rail" id="tagRail" aria-label="标签筛选">
+      <div class="tag-rail-head">
+        <span>标签</span>
+        <span id="tagCountHint"></span>
+      </div>
+      <div class="tag-rail-list" id="tagList" role="tablist" aria-label="标签列表"></div>
+    </aside>
     <div class="hint">
-      <span>密码列表</span>
+      <span id="listTitle">密码列表</span>
       <div class="hint-right">
         <div class="sort-tabs" role="group" aria-label="排序方式">
           <button type="button" class="sort-btn active" data-sort="default" onclick="setSort('default')">默认</button>
@@ -1142,6 +1633,11 @@
     </div>
     <div class="password-list" id="passwordList"></div>
   </div>
+  <div class="tag-backdrop" id="tagBackdrop" onclick="closeTagDrawer()"></div>
+  <button type="button" class="tag-fab" id="tagFab" aria-label="标签筛选" aria-expanded="false" onclick="toggleTagDrawer()">
+    <svg viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg>
+    <span class="tag-fab-text" id="tagFabText">标签</span>
+  </button>
   <div class="modal-overlay" id="passwordModal">
     <div class="modal">
       <h2 id="modalTitle">新增密码</h2>
@@ -1160,7 +1656,16 @@
           <div class="strength-bars"><span class="strength-bar"></span><span class="strength-bar"></span><span class="strength-bar"></span></div>
           <span class="strength-label" id="strengthLabel"></span>
         </div>
-        <div class="form-group"><textarea id="notes" placeholder="备注..."></textarea></div>
+        <div class="tag-field">
+          <div class="tag-editor-wrap" id="tagEditorWrap">
+            <div class="tag-editor" id="tagEditor" onclick="document.getElementById('tagInput').focus()">
+              <input type="text" id="tagInput" class="tag-input" placeholder="标签" oninput="syncTagFloatState()" onkeydown="handleTagInputKeydown(event)" onblur="commitPendingTagInput()">
+            </div>
+            <label class="tag-float-label" for="tagInput">标签（回车添加）</label>
+          </div>
+          <div class="tag-suggestions" id="tagSuggestions"></div>
+        </div>
+        <div class="float-field is-textarea"><textarea id="notes" placeholder="备注"></textarea><label for="notes">备注</label></div>
         <div class="generator" id="generatorBox">
           <button type="button" class="generator-head" onclick="toggleGenerator()">密码生成器<svg class="gen-arrow"
               viewBox="0 0 24 24">
@@ -1197,7 +1702,7 @@
           </div>
         </div>
         <div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">取消</button><button
-            type="submit" class="btn btn-green">保存</button></div>
+            type="submit" class="btn btn-zed">保存</button></div>
       </form>
     </div>
   </div>
@@ -1219,7 +1724,7 @@
       <p style="color:var(--sub);margin-bottom:12px;font-size:.86rem">请粘贴之前导出的密码数据：</p>
       <textarea class="export-textarea" id="importData" placeholder="在此粘贴数据..."></textarea>
       <div class="modal-actions"><button type="button" class="btn" onclick="closeImportModal()">取消</button><button
-          type="button" class="btn btn-green" onclick="importPasswords()">导入</button></div>
+          type="button" class="btn btn-zed" onclick="importPasswords()">导入</button></div>
     </div>
   </div>
   <div class="modal-overlay" id="confirmModal">
@@ -1229,7 +1734,7 @@
       <p id="confirmMessage" style="color:var(--sub);margin-bottom:4px;font-size:.88rem;line-height:1.55"></p>
       <div class="modal-actions">
         <button type="button" class="btn" onclick="closeConfirmModal()">取消</button>
-        <button type="button" class="btn btn-green" id="confirmOkBtn" onclick="executeConfirm()">确定</button>
+        <button type="button" class="btn btn-zed" id="confirmOkBtn" onclick="executeConfirm()">确定</button>
       </div>
     </div>
   </div>
@@ -1237,9 +1742,14 @@
   <script>
     const EYE_OPEN_PATH = 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z';
     const EYE_CLOSED_PATH = 'M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z';
+    const TAG_ALL = '__all__';
+    const TAG_UNTAGGED = '__untagged__';
+    const PRESET_TAGS = ['常用', '工作', '社交', '金融', '开发'];
     let toastTimer = null;
     let confirmHandler = null;
     let sortMode = loadSortMode();
+    let activeTag = loadActiveTag();
+    let modalTags = [];
 
     function loadSortMode() {
       try {
@@ -1248,6 +1758,39 @@
       } catch (e) {
         return 'default';
       }
+    }
+
+    function loadActiveTag() {
+      try {
+        return localStorage.getItem('passwords_active_tag') || TAG_ALL;
+      } catch (e) {
+        return TAG_ALL;
+      }
+    }
+
+    function saveActiveTag(tag) {
+      try { localStorage.setItem('passwords_active_tag', tag); } catch (e) {}
+    }
+
+    function normalizeTags(raw) {
+      let arr = [];
+      if (Array.isArray(raw)) {
+        arr = raw;
+      } else if (typeof raw === 'string') {
+        arr = raw.split(/[,，\n]/);
+      }
+      let out = [];
+      let seen = new Set();
+      for (let item of arr) {
+        let t = String(item ?? '').trim().replace(/^#+/, '').trim();
+        if (!t) continue;
+        if (t.length > 24) t = t.slice(0, 24);
+        if (!seen.has(t)) {
+          seen.add(t);
+          out.push(t);
+        }
+      }
+      return out;
     }
 
     function normalizeItem(p) {
@@ -1262,6 +1805,7 @@
         username: username,
         password: password,
         notes: String(p.notes ?? ''),
+        tags: normalizeTags(p.tags !== undefined ? p.tags : p.tag),
         createdAt: p.createdAt ? String(p.createdAt) : '',
         pinned: Boolean(p.pinned)
       };
@@ -1333,12 +1877,156 @@
       showToast(passwords[i].pinned ? '已置顶' : '已取消置顶');
     }
 
+    function getTagStats() {
+      let counts = new Map();
+      let untagged = 0;
+      for (let p of passwords) {
+        let tags = Array.isArray(p.tags) ? p.tags : [];
+        if (tags.length === 0) {
+          untagged++;
+        } else {
+          for (let t of tags) {
+            counts.set(t, (counts.get(t) || 0) + 1);
+          }
+        }
+      }
+      let tags = Array.from(counts.entries())
+        .map(([name, count]) => ({ name: name, count: count }))
+        .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name, 'zh-CN'));
+      return { tags: tags, untagged: untagged, total: passwords.length };
+    }
+
+    function renderTagRail() {
+      let stats = getTagStats();
+      if (activeTag !== TAG_ALL) {
+        let exists = activeTag === TAG_UNTAGGED
+          ? (stats.untagged > 0 && stats.tags.length > 0)
+          : stats.tags.some(t => t.name === activeTag);
+        if (!exists) {
+          activeTag = TAG_ALL;
+          saveActiveTag(activeTag);
+        }
+      }
+      let countHint = document.getElementById('tagCountHint');
+      if (countHint) {
+        countHint.textContent = stats.tags.length ? stats.tags.length + ' 个' : '';
+      }
+      let tagList = document.getElementById('tagList');
+      if (!tagList) return;
+      let items = [];
+      items.push(
+        '<button type="button" role="tab" aria-selected="' + (activeTag === TAG_ALL ? 'true' : 'false') + '" class="tag-rail-item' + (activeTag === TAG_ALL ? ' active' : '') + '" data-tag="' + encodeURIComponent(TAG_ALL) + '" onclick="selectTagEl(this)">' +
+        '<span class="tag-rail-label"><span class="tag-rail-name">全部</span></span>' +
+        '<span class="tag-rail-count">' + stats.total + '</span>' +
+        '</button>'
+      );
+      if (stats.tags.length > 0) {
+        items.push('<div class="tag-rail-divider" aria-hidden="true"></div>');
+        for (let t of stats.tags) {
+          let isAct = activeTag === t.name;
+          items.push(
+            '<button type="button" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '" class="tag-rail-item' + (isAct ? ' active' : '') + '" data-tag="' + encodeURIComponent(t.name) + '" onclick="selectTagEl(this)" title="' + escapeHtml(t.name) + '">' +
+            '<span class="tag-rail-label"><span class="tag-rail-hash">#</span><span class="tag-rail-name">' + escapeHtml(t.name) + '</span></span>' +
+            '<span class="tag-rail-count">' + t.count + '</span>' +
+            '</button>'
+          );
+        }
+        if (stats.untagged > 0) {
+          let isUnt = activeTag === TAG_UNTAGGED;
+          items.push('<div class="tag-rail-divider" aria-hidden="true"></div>');
+          items.push(
+            '<button type="button" role="tab" aria-selected="' + (isUnt ? 'true' : 'false') + '" class="tag-rail-item' + (isUnt ? ' active' : '') + '" data-tag="' + encodeURIComponent(TAG_UNTAGGED) + '" onclick="selectTagEl(this)">' +
+            '<span class="tag-rail-label"><span class="tag-rail-name">未标签</span></span>' +
+            '<span class="tag-rail-count">' + stats.untagged + '</span>' +
+            '</button>'
+          );
+        }
+      }
+      tagList.innerHTML = items.join('');
+      let fab = document.getElementById('tagFab');
+      let fabText = document.getElementById('tagFabText');
+      if (fab && fabText) {
+        let filtered = activeTag !== TAG_ALL;
+        fab.classList.toggle('has-filter', filtered);
+        fabText.textContent = !filtered ? '标签' : (activeTag === TAG_UNTAGGED ? '未标签' : '#' + activeTag);
+      }
+    }
+
+    function toggleTagDrawer() {
+      let rail = document.getElementById('tagRail');
+      let backdrop = document.getElementById('tagBackdrop');
+      let fab = document.getElementById('tagFab');
+      if (!rail) return;
+      let isOpen = rail.classList.toggle('open');
+      if (backdrop) backdrop.classList.toggle('open', isOpen);
+      if (fab) {
+        fab.classList.toggle('open', isOpen);
+        fab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+    }
+
+    function closeTagDrawer() {
+      let rail = document.getElementById('tagRail');
+      let backdrop = document.getElementById('tagBackdrop');
+      let fab = document.getElementById('tagFab');
+      if (rail) rail.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('open');
+      if (fab) {
+        fab.classList.remove('open');
+        fab.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectTag(tag) {
+      activeTag = tag || TAG_ALL;
+      saveActiveTag(activeTag);
+      closeTagDrawer();
+      renderPasswords();
+    }
+
+    function selectTagEl(btn) {
+      selectTag(decodeURIComponent(btn.getAttribute('data-tag') || ''));
+    }
+
+    function toggleItemTag(btn) {
+      let tag = decodeURIComponent(btn.getAttribute('data-tag') || '');
+      if (!tag) return;
+      selectTag(activeTag === tag ? TAG_ALL : tag);
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      selectTag(TAG_ALL);
+    }
+
     function renderPasswords() {
+      renderTagRail();
       let list = document.getElementById('passwordList');
-      let q = document.getElementById('searchInput').value.toLowerCase();
+      let q = document.getElementById('searchInput').value.trim().toLowerCase();
+      let titleEl = document.getElementById('listTitle');
+      if (titleEl) {
+        if (activeTag === TAG_ALL) {
+          titleEl.textContent = '密码列表';
+        } else if (activeTag === TAG_UNTAGGED) {
+          titleEl.textContent = '密码列表 · 未标签';
+        } else {
+          titleEl.textContent = '密码列表 · #' + activeTag;
+        }
+      }
       let f = passwords
         .map((p, i) => ({ p: p, i: i }))
-        .filter(x => String(x.p.siteName ?? '').toLowerCase().includes(q) || String(x.p.username ?? '').toLowerCase().includes(q));
+        .filter(x => {
+          let tags = Array.isArray(x.p.tags) ? x.p.tags : [];
+          if (activeTag === TAG_UNTAGGED) {
+            if (tags.length > 0) return false;
+          } else if (activeTag !== TAG_ALL) {
+            if (!tags.includes(activeTag)) return false;
+          }
+          if (!q) return true;
+          return String(x.p.siteName ?? '').toLowerCase().includes(q)
+            || String(x.p.username ?? '').toLowerCase().includes(q)
+            || tags.some(t => t.toLowerCase().includes(q));
+        });
       f.sort((a, b) => {
         let pinDiff = (b.p.pinned ? 1 : 0) - (a.p.pinned ? 1 : 0);
         if (pinDiff !== 0) return pinDiff;
@@ -1356,7 +2044,13 @@
       document.getElementById('listHint').textContent = f.length + ' 项';
       if (f.length === 0) {
         let emptyIcon = '<div class="empty-mark"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div>';
-        list.innerHTML = '<div class="empty">' + emptyIcon + '<h3>' + (passwords.length === 0 ? '还没有密码' : '没有匹配结果') + '</h3><p>' + (passwords.length === 0 ? '点击新增，添加第一条' : '换个关键词试试') + '</p>' + (passwords.length === 0 ? '<button type="button" class="btn btn-zed" onclick="openModal(\'add\')">新增密码</button>' : '') + '</div>';
+        let isEmptyVault = passwords.length === 0;
+        let emptyTitle = isEmptyVault ? '还没有密码' : '没有匹配结果';
+        let emptyDesc = isEmptyVault ? '点击新增，添加第一条' : '换个关键词或切换标签试试';
+        let emptyBtn = isEmptyVault
+          ? '<button type="button" class="btn btn-zed" onclick="openModal(\'add\')">新增密码</button>'
+          : '<button type="button" class="btn" onclick="resetFilters()">查看全部</button>';
+        list.innerHTML = '<div class="empty">' + emptyIcon + '<h3>' + emptyTitle + '</h3><p>' + emptyDesc + '</p>' + emptyBtn + '</div>';
         return;
       }
       list.innerHTML = f.map(x => {
@@ -1370,11 +2064,19 @@
         let notesText = String(p.notes ?? '');
         let notesPreview = notesText.length > 30 ? notesText.substring(0, 30) + '...' : notesText;
         let notes = notesText ? '<div class="password-username">' + escapeHtml(notesPreview) + '</div>' : '';
+        let tags = Array.isArray(p.tags) ? p.tags : [];
+        let tagsHtml = tags.length
+          ? '<span class="password-tags">' + tags.map(t => '<button type="button" class="item-tag' + (activeTag === t ? ' active' : '') + '" data-tag="' + encodeURIComponent(t) + '" onclick="toggleItemTag(this)">#' + escapeHtml(t) + '</button>').join('') + '</span>'
+          : '';
+        let dateStr = formatDate(p.createdAt);
+        let metaHtml = (dateStr || tagsHtml)
+          ? '<div class="password-meta">' + (dateStr ? '<span>' + escapeHtml(dateStr) + '</span>' : '') + tagsHtml + '</div>'
+          : '';
         let svgCopy = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
         let svgPin = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
         let svgEdit = '<svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>';
         let svgDel = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
-        return '<div class="password-item' + (p.pinned ? ' is-pinned' : '') + '">' + fav + '<div class="password-info"><div class="password-title">' + name + '</div><div class="password-username copy-user" data-copy="' + encodeURIComponent(p.username) + '" onclick="copyText(this, \'已复制账号\')">' + escapeHtml(p.username) + '</div>' + notes + '<div class="password-meta">' + escapeHtml(formatDate(p.createdAt)) + '</div></div><div class="password-actions"><button class="icon-btn copy-btn" aria-label="复制密码" data-copy="' + encodeURIComponent(p.password || '') + '" onclick="copyText(this, \'已复制密码\')">' + svgCopy + '</button><button class="icon-btn pin-btn' + (p.pinned ? ' pinned' : '') + '" aria-label="' + (p.pinned ? '取消置顶' : '置顶') + '" onclick="togglePin(' + index + ')">' + svgPin + '</button><button class="icon-btn" aria-label="编辑" onclick="openModal(\'edit\', ' + index + ')">' + svgEdit + '</button><button class="icon-btn danger" aria-label="删除" onclick="deletePassword(' + index + ')">' + svgDel + '</button></div></div>';
+        return '<div class="password-item' + (p.pinned ? ' is-pinned' : '') + '">' + fav + '<div class="password-info"><div class="password-title">' + name + '</div><div class="password-username copy-user" data-copy="' + encodeURIComponent(p.username) + '" onclick="copyText(this, \'已复制账号\')">' + escapeHtml(p.username) + '</div>' + notes + metaHtml + '</div><div class="password-actions"><button class="icon-btn copy-btn" aria-label="复制密码" data-copy="' + encodeURIComponent(p.password || '') + '" onclick="copyText(this, \'已复制密码\')">' + svgCopy + '</button><button class="icon-btn pin-btn' + (p.pinned ? ' pinned' : '') + '" aria-label="' + (p.pinned ? '取消置顶' : '置顶') + '" onclick="togglePin(' + index + ')">' + svgPin + '</button><button class="icon-btn" aria-label="编辑" onclick="openModal(\'edit\', ' + index + ')">' + svgEdit + '</button><button class="icon-btn danger" aria-label="删除" onclick="deletePassword(' + index + ')">' + svgDel + '</button></div></div>';
       }).join('');
     }
 
@@ -1430,16 +2132,111 @@
       if (iconPath) iconPath.setAttribute('d', visible ? EYE_CLOSED_PATH : EYE_OPEN_PATH);
     }
 
+    function syncTagFloatState() {
+      let wrap = document.getElementById('tagEditorWrap');
+      let input = document.getElementById('tagInput');
+      if (!wrap || !input) return;
+      wrap.classList.toggle('has-value', modalTags.length > 0 || input.value.length > 0);
+    }
+
+    function renderModalTags() {
+      let editor = document.getElementById('tagEditor');
+      let input = document.getElementById('tagInput');
+      if (!editor || !input) return;
+      editor.querySelectorAll('.tag-chip').forEach(el => el.remove());
+      for (let t of modalTags) {
+        let chip = document.createElement('span');
+        chip.className = 'tag-chip';
+        chip.innerHTML = '<span>#' + escapeHtml(t) + '</span><button type="button" aria-label="移除标签" data-tag="' + encodeURIComponent(t) + '" onclick="event.stopPropagation();removeModalTagEl(this)">×</button>';
+        editor.insertBefore(chip, input);
+      }
+      syncTagFloatState();
+      let sugBox = document.getElementById('tagSuggestions');
+      if (!sugBox) return;
+      let existing = getTagStats().tags.map(x => x.name);
+      let pool = [];
+      let seen = new Set();
+      for (let name of existing.concat(PRESET_TAGS)) {
+        if (!seen.has(name)) {
+          seen.add(name);
+          pool.push(name);
+        }
+        if (pool.length >= 10) break;
+      }
+      sugBox.innerHTML = pool.map(t => {
+        let sel = modalTags.includes(t);
+        return '<button type="button" class="tag-suggest-btn' + (sel ? ' selected' : '') + '" data-tag="' + encodeURIComponent(t) + '" onclick="toggleModalTagEl(this)">' + (sel ? '✓ ' : '+ ') + escapeHtml(t) + '</button>';
+      }).join('');
+    }
+
+    function addModalTagsFromText(raw) {
+      let parts = normalizeTags(raw);
+      if (!parts.length) return;
+      let changed = false;
+      for (let t of parts) {
+        if (!modalTags.includes(t)) {
+          modalTags.push(t);
+          changed = true;
+        }
+      }
+      if (changed) renderModalTags();
+    }
+
+    function commitPendingTagInput() {
+      let input = document.getElementById('tagInput');
+      if (!input) return;
+      let val = input.value.trim();
+      if (!val) {
+        syncTagFloatState();
+        return;
+      }
+      input.value = '';
+      addModalTagsFromText(val);
+      syncTagFloatState();
+    }
+
+    function handleTagInputKeydown(e) {
+      if (e.isComposing) return;
+      if (e.key === 'Enter' || e.key === ',' || e.key === '，') {
+        e.preventDefault();
+        commitPendingTagInput();
+      } else if (e.key === 'Backspace' && !e.target.value && modalTags.length > 0) {
+        modalTags.pop();
+        renderModalTags();
+      }
+    }
+
+    function removeModalTagEl(btn) {
+      let tag = decodeURIComponent(btn.getAttribute('data-tag') || '');
+      modalTags = modalTags.filter(t => t !== tag);
+      renderModalTags();
+    }
+
+    function toggleModalTagEl(btn) {
+      let tag = decodeURIComponent(btn.getAttribute('data-tag') || '');
+      if (!tag) return;
+      if (modalTags.includes(tag)) {
+        modalTags = modalTags.filter(t => t !== tag);
+      } else {
+        modalTags.push(tag);
+      }
+      renderModalTags();
+    }
+
     function openModal(mode, index = -1) {
       let m = document.getElementById('passwordModal');
       let t = document.getElementById('modalTitle');
       let f = document.getElementById('passwordForm');
       setPasswordVisibility(false);
       document.getElementById('generatorBox').classList.remove('open');
+      let tagInput = document.getElementById('tagInput');
+      if (tagInput) tagInput.value = '';
       if (mode === 'add') {
         t.textContent = '新增密码';
         f.reset();
         document.getElementById('editIndex').value = -1;
+        modalTags = (activeTag !== TAG_ALL && activeTag !== TAG_UNTAGGED) ? [activeTag] : [];
+        renderModalTags();
         document.getElementById('generatedPassword').textContent = '点击生成';
         updateLengthDisplay();
         updateStrength();
@@ -1455,6 +2252,8 @@
         document.getElementById('username').value = p.username;
         document.getElementById('password').value = p.password;
         document.getElementById('notes').value = p.notes || '';
+        modalTags = Array.isArray(p.tags) ? p.tags.slice() : [];
+        renderModalTags();
         document.getElementById('generatedPassword').textContent = '点击生成';
         updateLengthDisplay();
         updateStrength();
@@ -1469,7 +2268,7 @@
       document.getElementById('confirmMessage').textContent = message;
       let okBtn = document.getElementById('confirmOkBtn');
       okBtn.textContent = okText;
-      okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-green');
+      okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-zed');
       confirmHandler = onConfirm;
       document.getElementById('confirmModal').classList.add('active');
       setTimeout(() => okBtn.focus(), 50);
@@ -1488,6 +2287,7 @@
 
     function savePassword(e) {
       e.preventDefault();
+      commitPendingTagInput();
       let siteName = document.getElementById('siteName').value.trim();
       let url = document.getElementById('url').value.trim();
       let username = document.getElementById('username').value.trim();
@@ -1500,7 +2300,15 @@
       let i = parseInt(document.getElementById('editIndex').value, 10);
       let n = new Date();
       let ds = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
-      let d = { siteName: siteName, url: url, username: username, password: password, notes: notes, pinned: false };
+      let d = {
+        siteName: siteName,
+        url: url,
+        username: username,
+        password: password,
+        notes: notes,
+        tags: normalizeTags(modalTags),
+        pinned: false
+      };
       if (i === -1) {
         d.createdAt = ds;
         passwords.push(d);
@@ -1627,13 +2435,17 @@
 
     function updateLengthDisplay() { document.getElementById('lengthValue').textContent = document.getElementById('passwordLength').value; }
 
+    function getExportJson() {
+      return JSON.stringify(passwords.map(p => normalizeItem(p)).filter(Boolean), null, 2);
+    }
+
     function openExportModal() {
       if (!passwords.length) {
         showToast('没有可导出的数据');
         return;
       }
       document.getElementById('exportModal').classList.add('active');
-      let b = new Blob([JSON.stringify(passwords, null, 2)], { type: 'application/json' });
+      let b = new Blob([getExportJson()], { type: 'application/json' });
       let u = URL.createObjectURL(b);
       let x = document.createElement('a');
       x.href = u;
@@ -1645,7 +2457,7 @@
 
     function copyExportJson() {
       if (!passwords.length) return;
-      copyRawText(JSON.stringify(passwords, null, 2), '已复制 JSON');
+      copyRawText(getExportJson(), '已复制 JSON');
     }
 
     function closeExportModal() { document.getElementById('exportModal').classList.remove('active'); }
@@ -1690,35 +2502,58 @@
         }
         let normalized = im.map(normalizeItem);
         if (normalized.some(item => !item)) throw 0;
-        let seen = new Set(passwords.map(itemKey));
+        let existingMap = new Map();
+        passwords.forEach((p, idx) => existingMap.set(itemKey(p), idx));
+        let seenNew = new Map();
         let toAdd = [];
+        let tagMerges = new Map();
         let skipped = 0;
         for (let item of normalized) {
           let k = itemKey(item);
-          if (seen.has(k)) {
+          if (existingMap.has(k)) {
+            let idx = existingMap.get(k);
+            let curTags = tagMerges.has(idx) ? tagMerges.get(idx) : (passwords[idx].tags || []);
+            let merged = normalizeTags(curTags.concat(item.tags || []));
+            if (merged.length > curTags.length) {
+              tagMerges.set(idx, merged);
+            } else {
+              skipped++;
+            }
+          } else if (seenNew.has(k)) {
+            let target = seenNew.get(k);
+            target.tags = normalizeTags((target.tags || []).concat(item.tags || []));
             skipped++;
           } else {
-            seen.add(k);
+            seenNew.set(k, item);
             toAdd.push(item);
           }
         }
-        if (toAdd.length === 0) {
+        let mergeCount = tagMerges.size;
+        if (toAdd.length === 0 && mergeCount === 0) {
           showToast('数据均已存在，未新增记录');
           return;
         }
-        let msg = skipped > 0
-          ? '将导入 ' + toAdd.length + ' 条新记录（自动跳过 ' + skipped + ' 条重复）。'
-          : '确定导入 ' + toAdd.length + ' 条密码记录吗？';
+        let parts = [];
+        if (toAdd.length > 0) parts.push('新增 ' + toAdd.length + ' 条记录');
+        if (mergeCount > 0) parts.push('合并 ' + mergeCount + ' 条已有记录的标签');
+        let msg = '将' + parts.join('，并') + (skipped > 0 ? '（自动跳过 ' + skipped + ' 条重复）' : '') + '。';
         openConfirm({
           title: '确认导入',
           message: msg,
           okText: '确认导入',
           onConfirm: () => {
-            passwords = passwords.concat(toAdd);
+            tagMerges.forEach((mergedTags, idx) => {
+              if (passwords[idx]) passwords[idx].tags = mergedTags;
+            });
+            if (toAdd.length > 0) {
+              passwords = passwords.concat(toAdd);
+            }
             saveToStorage();
             renderPasswords();
             closeImportModal();
-            showToast(skipped > 0 ? '已导入 ' + toAdd.length + ' 条（跳过 ' + skipped + ' 条重复）' : '已导入 ' + toAdd.length + ' 条');
+            let toastMsg = '已' + parts.join('，');
+            if (skipped > 0) toastMsg += '（跳过 ' + skipped + ' 条重复）';
+            showToast(toastMsg);
           }
         });
       } catch (e) {
@@ -1756,6 +2591,10 @@
           closeModal();
           closeExportModal();
           closeImportModal();
+          return;
+        }
+        if (document.getElementById('tagRail').classList.contains('open')) {
+          closeTagDrawer();
           return;
         }
         let search = document.getElementById('searchInput');
